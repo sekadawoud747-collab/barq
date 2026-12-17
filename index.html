@@ -14,12 +14,12 @@
 <style>
 :root{--navy:#06152b;--blue:#168cff;--pale:#102d4d;--bg:#030b19;--ink:#eef5ff;--muted:#94a9c7;--green:#17d6a0;--red:#ff4f69;--amber:#ffb12b;--logo-img:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23168cff%22/%3E%3Cstop%20offset=%22.6%22%20stop-color=%22%23163f82%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ff842b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22200%22%20height=%22200%22%20rx=%2246%22%20fill=%22url%28%23g%29%22/%3E%3Cpath%20d=%22M112%2022%2052%20112h42l-10%2066%2066-96h-44l6-60Z%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M28%2070h26M20%20100h24M30%20130h22%22%20stroke=%22%23fff%22%20stroke-opacity=%22.55%22%20stroke-width=%227%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E")}
 *{box-sizing:border-box}html{background:#030b19}
-body{margin:0;color:var(--ink);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#123e75 0,transparent 35%),radial-gradient(ellipse at 95% 16%,#74301f 0,transparent 29%),linear-gradient(160deg,#06152b 0%,#020817 62%,#071b32 100%);background-attachment:fixed}
+body{margin:0;color:var(--ink);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#123e75 0,transparent 35%),radial-gradient(ellipse at 95% 16%,#74301f 0,transparent 29%),linear-gradient(160deg,#06152b 0%,#020817 62%,#071b32 100%);}
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20400%20800%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23d9a648%22%20stroke-width=%223%22%20opacity=%22.9%22%3E%3Cpath%20d=%22M40%2090C150%2040%20130%20200%20230%20170S350%20120%20360%20230%22%20stroke-dasharray=%2214%2010%22/%3E%3Cpath%20d=%22M40%20420C120%20350%20160%20480%20240%20430S340%20380%20360%20480%22%20stroke-dasharray=%2214%2010%22/%3E%3Cpath%20d=%22M60%20740C160%20650%20120%20590%20230%20610S330%20690%20350%20600%22%20stroke-dasharray=%2214%2010%22/%3E%3Crect%20x=%2240%22%20y=%22260%22%20width=%2264%22%20height=%2244%22%20rx=%226%22/%3E%3Cpath%20d=%22M40%20276h64M72%20260v16%22/%3E%3Crect%20x=%22290%22%20y=%22560%22%20width=%2258%22%20height=%2240%22%20rx=%226%22/%3E%3Cpath%20d=%22M290%20575h58M319%20560v15%22/%3E%3Ccircle%20cx=%22360%22%20cy=%22230%22%20r=%229%22/%3E%3Ccircle%20cx=%2240%22%20cy=%2290%22%20r=%229%22/%3E%3Ccircle%20cx=%22360%22%20cy=%22480%22%20r=%229%22/%3E%3C/g%3E%3Cg%20fill=%22none%22%20stroke=%22%23ffb35a%22%20stroke-width=%222.5%22%3E%3Ccircle%20cx=%22300%22%20cy=%22320%22%20r=%2213%22/%3E%3Ccircle%20cx=%22352%22%20cy=%22320%22%20r=%2213%22/%3E%3Cpath%20d=%22M300%20320l18-24h22l12%2024M318%20296l-4-9h-9M330%20320l5-24%22/%3E%3Ccircle%20cx=%2280%22%20cy=%22640%22%20r=%2211%22/%3E%3Ccircle%20cx=%22124%22%20cy=%22640%22%20r=%2211%22/%3E%3Cpath%20d=%22M80%20640l15-20h18l11%2020M95%20620l-3-8h-8%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;opacity:.08}
-body:after{content:"";position:fixed;z-index:0;pointer-events:none;width:min(88vw,520px);aspect-ratio:1;left:50%;top:54%;transform:translate(-50%,-50%);background:var(--logo-img) center/contain no-repeat;opacity:.06;border-radius:40px;-webkit-mask:radial-gradient(circle,#000 45%,transparent 72%);mask:radial-gradient(circle,#000 45%,transparent 72%)}
+body:after{content:"";position:fixed;z-index:0;pointer-events:none;width:min(88vw,520px);aspect-ratio:1;left:50%;top:54%;transform:translate(-50%,-50%);background:var(--logo-img) center/contain no-repeat;opacity:.06;border-radius:40px;}
 #root{position:relative;z-index:1}
 button,input,select{font:inherit}
-button{white-space:nowrap;cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:700;transition:transform .16s,filter .16s}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:700;transition:transform .16s,filter .16s}
 button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #21a5ff;outline-offset:2px}
 .primary{background:linear-gradient(105deg,#ff3b72 0%,#ff6a21 52%,#ffbf19 100%);color:#08152b;box-shadow:0 7px 24px #ff632c30;font-weight:850}
@@ -44,7 +44,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 input,select{width:100%;padding:13px;border:1px solid #21476f;border-radius:13px;background:#06162b;color:#f0f6ff;font-size:16px;margin:0}
 input::placeholder{color:#7188a8}input:focus,select:focus{border-color:#168cff;box-shadow:0 0 0 3px #168cff20;outline:0}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row>.s{flex:0 0 auto}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#061329f5;backdrop-filter:blur(18px);border-top:1px solid #1b3d61;box-shadow:0 -8px 24px #0003;display:flex;justify-content:center;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#061329;border-top:1px solid #1b3d61;box-shadow:0 -8px 24px #0003;display:flex;justify-content:center;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .nav button{flex:1;max-width:150px;background:transparent;color:#8099b9;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 7px}
 .nic{display:grid;place-items:center;width:40px;height:28px;border-radius:10px;transition:.2s}.nl{font-size:10.5px;white-space:nowrap}
 .nav button.on{color:#ffbd36}.nav button.on .nic{background:linear-gradient(135deg,#ff3b72,#ff6a21 55%,#ffbf19);color:#08152b;box-shadow:0 4px 16px #ff632c55}
@@ -72,11 +72,31 @@ input::placeholder{color:#7188a8}input:focus,select:focus{border-color:#168cff;b
 .toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:20;background:#102b49;border:1px solid #2a6ca4;color:#fff;border-radius:12px;padding:13px;text-align:center;box-shadow:0 10px 35px #0008;display:none}
 .foot{text-align:center;color:#8299b8;font-size:11px;margin-top:20px}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.pill.warn{background:#4a3414;color:#ffd17a;border-color:#ffb12b}.pill.ok{background:#0b3c39;color:#66f0cb;border-color:#17d6a0}.pill.bad{background:#40182b;color:#ff9eb0;border-color:#ff4f69}
+.bdg{position:absolute;top:-4px;left:-2px;min-width:17px;height:17px;border-radius:9px;background:#ff4f69;color:#fff;font-size:10px;line-height:17px;text-align:center;padding:0 4px;font-style:normal}
+.nic{position:relative}
+.stars{color:#ffb12b;font-weight:800}
+.rate{display:inline-flex;gap:2px}.st{background:transparent;border:0;padding:0 2px;font-size:19px;color:#3b5575;line-height:1}.st.on{color:#ffb12b}.rate.big .st{font-size:38px;padding:0 4px}
+.pend{border-color:#7a5a1d;background:linear-gradient(145deg,#1b1a12f5,#0c1626f5)}
+.pitem{padding:12px 0;border-bottom:1px solid #2b3b4f}.pitem:last-child{border:0}
+.lnk{color:#6ec1ff;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.filebtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border:1px dashed #3a78b5;border-radius:13px;background:#0a2140;color:#bfe0ff;cursor:pointer;position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.imgov{position:fixed;inset:0;z-index:50;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}
+.imgov img{max-width:100%;max-height:78vh;border-radius:12px;border:1px solid #2a6ca4}
+select option{background:#06162b;color:#fff}
+.hp{position:absolute;opacity:0;width:0;height:0;padding:0;border:0;margin:0;pointer-events:none}
+.offbar{background:#4a3414;color:#ffd17a;text-align:center;font-size:12px;padding:8px 10px;margin:0}
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.splash .ball{width:84px;height:84px;border-radius:26px;animation:pl 1.2s ease-in-out infinite}
+.splash h1{margin:0;font-size:24px;font-weight:900}.splash h1 span{color:#ff9b28}.splash p{margin:0;color:#94a9c7;font-size:13px}
+@keyframes pl{50%{transform:scale(1.07);box-shadow:0 0 38px #168cff80}}
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
-<div id="root"></div>
+<div id="root"><div class="splash"><div class="ball"></div><h1>برق <span>دليفري</span></h1><p>جاري التحميل…</p></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -89,12 +109,12 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "5919966421",
   appId: "1:5919966421:web:28f301a47be3b8847d4e5c"
 };
-const APP_VERSION="1.1",EMAIL_DOMAIN="@dlv.app";
+const APP_VERSION="2.0",EMAIL_DOMAIN="@dlv.app";
 let auth,store,session=null,unsubs=[],ownerExists=null,ready=false,busy=false,dirty=false;
-const S={tab:"orders",couriers:[],orders:[],users:[],pct:10,range:"today",cf:"all",open:null,owner:null};
+const S={tab:"orders",couriers:[],orders:[],users:[],requests:[],ratings:[],settles:[],pct:10,range:"today",from:"",to:"",cf:"all",open:null,owner:null};
+const FORM={},CUST={sent:false,stars:0,rated:false};
 try{const t=sessionStorage.getItem("tab");if(t)S.tab=t}catch(e){}
 
-/* ===== أيقونات خطية موحّدة (SVG) ===== */
 const ICON={
  orders:'<path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
  bike:'<circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h5.5l4 8M9 9 8 6H6M14.5 9l-2.3 8"/>',
@@ -102,18 +122,22 @@ const ICON={
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.5 4.5l2.1 2.1M17.4 17.4l2.1 2.1M2.5 12h3M18.5 12h3M4.5 19.5l2.1-2.1M17.4 6.6l2.1-2.1"/>',
  refresh:'<path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/>',
  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
- plus:'<path d="M12 5v14M5 12h14"/>',
- bag:'<path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
+ inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6L5.5 5Z"/>',
+ camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11Z"/><circle cx="12" cy="13" r="4"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'
 };
 function ico(n,s){return '<svg class="ico" viewBox="0 0 24 24" width="'+(s||22)+'" height="'+(s||22)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[n]||"")+'</svg>'}
 
 /* ===== مساعدات ===== */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dstr(off){const d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){return dstr(0)}
 function money(n){return (Math.round(n*100)/100).toLocaleString("ar-EG")+" ج"}
+function hm(ts){try{return new Date(ts).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
 function toLogin(u){u=String(u||"").trim().toLowerCase();return u.includes("@")?u:u+EMAIL_DOMAIN}
 function showLogin(e){return String(e||"").replace(EMAIL_DOMAIN,"")}
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3200)}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3400)}
 function val(id){const e=document.getElementById(id);return e?e.value.trim():""}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function clone(x){return JSON.parse(JSON.stringify(x))}
@@ -123,47 +147,76 @@ function fbErr(e){const c=(e&&e.code)||"";
  if(/invalid-email/.test(c))return "اسم المستخدم لازم يكون حروف إنجليزي وأرقام بدون مسافات";
  if(/weak-password/.test(c))return "كلمة المرور ضعيفة (٦ حروف على الأقل)";
  if(/requires-recent-login/.test(c))return "اخرج وادخل تاني وبعدين جرّب";
- if(/permission-denied/.test(c))return "مفيش صلاحية للعملية دي";
+ if(/permission-denied/.test(c))return "مفيش صلاحية للعملية دي (اتأكد إن القواعد اتنشرت)";
  if(/network/.test(c))return "مفيش إنترنت";
  return "حصل خطأ: "+(c||(e&&e.message)||"")}
 const isM=()=>session&&session.role==="manager", isOwner=()=>session&&S.owner===session.uid;
+const cust=()=>/^#(order|rate)/.test(location.hash);
+const st=o=>o.status||"confirmed";
+const baseUrl=()=>location.href.split("#")[0];
+function typing(){const a=document.activeElement;return !!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)&&document.getElementById("root").contains(a))}
 
-/* ===== التشغيل والدخول ===== */
+/* ===== التشغيل والدخول (سريع + أوفلاين) ===== */
+let authPending=true,checkingOwner=false;
+const net=()=>navigator.onLine?true:(toast("العملية دي محتاجة إنترنت"),false);
 function boot(){
  firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();store=firebase.firestore();
+ try{store.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
  store.enablePersistence({synchronizeTabs:true}).catch(()=>{});
- store.doc("meta/owner").get().then(d=>{ownerExists=d.exists}).catch(()=>{ownerExists=true}).finally(()=>auth.onAuthStateChanged(onAuth));
- if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))
+ ready=true;auth.onAuthStateChanged(onAuth);
+ setTimeout(()=>{if(authPending){authPending=false;render(true)}},3500);
+ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  const had=!!navigator.serviceWorker.controller;
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
- window.addEventListener("offline",()=>toast("مفيش إنترنت — التطبيق شغال والتسجيلات هتترفع لما النت يرجع"));
- window.addEventListener("online",()=>toast("النت رجع ✓ جاري المزامنة"));
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("فيه نسخة جديدة اتحمّلت — اقفل التطبيق وافتحه تاني")});
+ }
+ window.addEventListener("offline",()=>{toast("أوفلاين — التطبيق شغال والتسجيلات هتتبعت لما النت يرجع");render()});
+ window.addEventListener("online",()=>{toast("النت رجع ✓ جاري المزامنة");render()});
+ window.addEventListener("hashchange",()=>render(true));
  document.addEventListener("focusout",()=>{setTimeout(()=>{if(dirty&&!typing()){dirty=false;render()}},250)});
+ render(true);
 }
+function checkOwner(){
+ try{if(localStorage.getItem("barq_owner")==="1"){ownerExists=true;return}}catch(e){}
+ if(ownerExists!==null||checkingOwner||!navigator.onLine)return;
+ checkingOwner=true;
+ store.doc("meta/owner").get().then(d=>{ownerExists=d.exists;if(d.exists){try{localStorage.setItem("barq_owner","1")}catch(e){}}render()}).catch(()=>{}).finally(()=>{checkingOwner=false});
+}
+function loadProf(uid){try{const p=JSON.parse(localStorage.getItem("barq_prof")||"null");return p&&p.uid===uid?p:null}catch(e){return null}}
+function saveProf(p){try{localStorage.setItem("barq_prof",JSON.stringify(p))}catch(e){}}
+function tabFix(){if(!isM()&&["orders","requests","couriers","report"].includes(S.tab))S.tab="home";if(isM()&&S.tab==="home")S.tab="orders"}
 async function onAuth(u){
- unsubs.forEach(f=>f());unsubs=[];session=null;ready=true;
- if(!u){render();return}
+ authPending=false;unsubs.forEach(f=>f());unsubs=[];session=null;
+ if(!u){try{localStorage.removeItem("barq_prof")}catch(e){}render(true);return}
+ const mk=(p,u)=>({uid:u.uid,name:p.name||showLogin(u.email),role:p.role,courierId:p.courierId||"",login:showLogin(u.email),email:u.email});
+ const cached=loadProf(u.uid);
+ if(cached){
+  session=cached;tabFix();subscribe();render(true);
+  store.doc("users/"+u.uid).get({source:"server"}).then(d=>{
+   if(!d.exists||d.data().active!==true){toast("الحساب ده موقوف أو مش متسجل");auth.signOut();return}
+   const p=mk(d.data(),u);saveProf(p);if(p.role!==session.role){location.reload();return}session=p;render()
+  }).catch(()=>{});
+  return;
+ }
  try{
   const d=await store.doc("users/"+u.uid).get();
   if(!d.exists||d.data().active!==true){await auth.signOut();toast("الحساب ده موقوف أو مش متسجل");return}
-  const p=d.data();session={uid:u.uid,name:p.name||showLogin(u.email),role:p.role,courierId:p.courierId||"",login:showLogin(u.email),email:u.email};
-  if(!isM()&&(S.tab==="orders"||S.tab==="couriers"||S.tab==="report"))S.tab="home";
-  if(isM()&&S.tab==="home")S.tab="orders";
-  subscribe();
- }catch(e){toast(fbErr(e));await auth.signOut()}
- render();
+  session=mk(d.data(),u);saveProf(session);tabFix();subscribe();
+ }catch(e){toast(navigator.onLine?fbErr(e):"أول دخول محتاج إنترنت")}
+ render(true);
 }
 function subscribe(){
  const cb=e=>console.error(e),rr=()=>render();
+ const col=(name,key)=>unsubs.push(store.collection(name).onSnapshot(s=>{S[key]=s.docs.map(d=>({id:d.id,...d.data()}));rr()},cb));
  unsubs.push(store.doc("meta/owner").onSnapshot(s=>{S.owner=s.exists?s.data().uid:null;rr()},cb));
  if(isM()){
-  unsubs.push(store.collection("couriers").onSnapshot(s=>{S.couriers=s.docs.map(d=>({id:d.id,...d.data()}));rr()},cb));
-  unsubs.push(store.collection("orders").onSnapshot(s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()}));rr()},cb));
-  unsubs.push(store.collection("users").onSnapshot(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));rr()},cb));
+  col("couriers","couriers");col("orders","orders");col("users","users");col("requests","requests");col("ratings","ratings");col("settlements","settles");
   unsubs.push(store.doc("settings/main").onSnapshot(s=>{if(s.exists&&s.data().pct!=null)S.pct=s.data().pct;rr()},cb));
  }else{
   const cid=session.courierId||"_none";
   unsubs.push(store.doc("couriers/"+cid).onSnapshot(s=>{S.couriers=s.exists?[{id:s.id,...s.data()}]:[];rr()},cb));
   unsubs.push(store.collection("orders").where("cid","==",cid).onSnapshot(s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()}));rr()},cb));
+  unsubs.push(store.doc("settings/main").onSnapshot(s=>{if(s.exists&&s.data().pct!=null)S.pct=s.data().pct;rr()},()=>{}));
  }
 }
 async function doLogin(){
@@ -183,15 +236,29 @@ async function doLogin(){
 }
 
 /* ===== بيانات ===== */
-function put(col,o){const id=o.id,d={...o};delete d.id;return store.doc(col+"/"+id).set(d).catch(e=>toast(fbErr(e)))}
-function del(col,id){return store.doc(col+"/"+id).delete().catch(e=>toast(fbErr(e)))}
+function put(col,o){const id=o.id,d={...o};delete d.id;store.doc(col+"/"+id).set(d).catch(e=>toast(fbErr(e)))}
+function upd(col,id,d){store.doc(col+"/"+id).update(d).catch(e=>toast(fbErr(e)))}
+function del(col,id){store.doc(col+"/"+id).delete().catch(e=>toast(fbErr(e)))}
 function setPct(v){S.pct=v;store.doc("settings/main").set({pct:v}).catch(e=>toast(fbErr(e)))}
-function inRange(o){const t=today();if(S.range==="today")return o.date===t;if(S.range==="month")return(o.date||"").slice(0,7)===t.slice(0,7);return true}
-function filtered(){return S.orders.filter(o=>inRange(o)&&(S.cf==="all"||o.cid===S.cf)).sort((a,b)=>(b.ts||0)-(a.ts||0))}
-function sum(l){let t=0,c=0;l.forEach(o=>{t+=o.amount;c+=o.fee});return{n:l.length,total:t,fee:c,net:t-c}}
+function inRange(o){const t=today(),d=o.date||"";
+ if(S.range==="today")return d===t;
+ if(S.range==="week")return d>=dstr(-6)&&d<=t;
+ if(S.range==="month")return d.slice(0,7)===t.slice(0,7);
+ if(S.range==="custom")return(!S.from||d>=S.from)&&(!S.to||d<=S.to);
+ return true}
+function ranged(){return S.orders.filter(o=>inRange(o)&&(S.cf==="all"||o.cid===S.cf)).sort((a,b)=>(b.ts||0)-(a.ts||0))}
+function confirmed(l){return l.filter(o=>st(o)==="confirmed")}
+function sum(l){let t=0,c=0;l.forEach(o=>{t+=o.amount||0;c+=o.fee||0});return{n:l.length,total:t,fee:c,net:t-c}}
 function getC(id){return S.couriers.find(x=>x.id===id)}
 function cname(o){const c=getC(o.cid);return c?c.name:(o.cname||"—")}
+function avg(arr){const a=arr.filter(x=>x>0);return a.length?{v:a.reduce((x,y)=>x+y,0)/a.length,n:a.length}:null}
+function activeOf(cid){return S.orders.filter(o=>o.cid===cid&&st(o)==="assigned")}
+function cntTxt(n){return n===0?"فاضي":n===1?"معاه أوردر":n===2?"معاه أوردرين":"معاه "+n+" أوردرات"}
+function courierRate(cid){return avg(S.orders.filter(o=>o.cid===cid&&st(o)==="confirmed").map(o=>o.crate||0))}
+function rateTxt(r){return r?'<span class="stars">★ '+r.v.toFixed(1)+'</span> <span class="muted small">('+r.n+')</span>':'<span class="muted small">لسه مفيش تقييم</span>'}
+function compress(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.6))};im.src=r.result};r.readAsDataURL(file)})}
 async function makeUser(name,uname,pw,extra,btn){
+ if(!net())return false;
  if(!uname||pw.length<6){toast("اسم مستخدم وكلمة مرور (٦ حروف على الأقل)");return false}
  if(btn)btn.disabled=true;
  try{
@@ -203,19 +270,70 @@ async function makeUser(name,uname,pw,extra,btn){
  }catch(e){console.error(e);toast(fbErr(e));return false}finally{if(btn)btn.disabled=false}
 }
 
-/* ===== الواجهات ===== */
+/* ===== مكوّنات ===== */
 function rangeBar(){
- return '<div class="card row"><select data-ch="rg"><option value="today"'+(S.range==="today"?" selected":"")+'>النهارده</option><option value="month"'+(S.range==="month"?" selected":"")+'>الشهر ده</option><option value="all"'+(S.range==="all"?" selected":"")+'>الكل</option></select>'+
- (isM()?'<select data-ch="cf"><option value="all">كل الطيارين</option>'+S.couriers.map(c=>'<option value="'+esc(c.id)+'"'+(S.cf===c.id?" selected":"")+'>'+esc(c.name)+'</option>').join("")+'</select>':'')+'</div>';
+ const o=[["today","النهارده"],["week","آخر ٧ أيام"],["month","الشهر ده"],["custom","من تاريخ لتاريخ"],["all","الكل"]];
+ return '<div class="card"><div class="row"><select data-ch="rg">'+o.map(x=>'<option value="'+x[0]+'"'+(S.range===x[0]?" selected":"")+'>'+x[1]+'</option>').join("")+'</select>'+
+ (isM()?'<select data-ch="cf"><option value="all">كل الطيارين</option>'+S.couriers.map(c=>'<option value="'+esc(c.id)+'"'+(S.cf===c.id?" selected":"")+'>'+esc(c.name)+'</option>').join("")+'</select>':'')+'</div>'+
+ (S.range==="custom"?'<div class="row" style="margin-top:8px"><div class="field" style="margin:0"><label>من</label><input type="date" data-ch="from" value="'+esc(S.from)+'"></div><div class="field" style="margin:0"><label>إلى</label><input type="date" data-ch="to" value="'+esc(S.to)+'"></div></div>':'')+'</div>';
 }
-function statGrid(s){return '<div class="grid"><div class="stat"><strong>'+s.n+'</strong><span>عدد الأوردرات</span></div><div class="stat"><strong>'+money(s.total)+'</strong><span>إجمالي الأوردرات</span></div><div class="stat"><strong>'+money(s.fee)+'</strong><span>نسبة المكتب</span></div><div class="stat"><strong>'+money(s.net)+'</strong><span>صافي الطيار</span></div></div>'}
-function orderList(l,canDel){return '<div class="card"><h2>الأوردرات</h2>'+(l.length?l.map(o=>'<div class="it"><div class="info"><strong>'+esc(cname(o))+' — '+money(o.amount)+'</strong><small>'+esc(o.date)+' · نسبة '+o.pct+'% = '+money(o.fee)+(o.note?' · '+esc(o.note):'')+'</small></div>'+(canDel?'<button class="danger tg" data-a="delOrder" data-id="'+esc(o.id)+'">حذف</button>':'')+'</div>').join(""):'<div class="empty">مفيش أوردرات في الفترة دي</div>')+'</div>'}
+function statGrid(s){return '<div class="grid"><div class="stat"><strong>'+s.n+'</strong><span>أوردرات مؤكدة</span></div><div class="stat"><strong>'+money(s.total)+'</strong><span>إجمالي الأوردرات</span></div><div class="stat"><strong>'+money(s.fee)+'</strong><span>نسبة المكتب</span></div><div class="stat"><strong>'+money(s.net)+'</strong><span>صافي الطيار</span></div></div>'}
+function pill(o){const s=st(o),m={assigned:["مُسند للطيار","pill"],pending:["في انتظار التأكيد","pill warn"],confirmed:["مؤكد","pill ok"],rejected:["مرفوض","pill bad"]}[s]||["","pill"];return '<span class="'+m[1]+'">'+m[0]+'</span>'}
+function locLink(o){return o.loc&&o.loc.lat?'<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(o.loc.lat+","+o.loc.lng)+'">'+ico("pin",14)+' الموقع</a>':''}
+function starsBtns(o,can){let h='<span class="rate">';for(let n=1;n<=5;n++)h+=can?'<button class="st '+(n<=(o.crate||0)?"on":"")+'" data-a="rate" data-id="'+esc(o.id)+'" data-n="'+n+'">★</button>':'<span class="st'+(n<=(o.crate||0)?" on":"")+'">★</span>';return h+'</span>'}
+function orderRow(o,canMgr){
+ const bits=[esc(o.date||"")];if(o.address)bits.push(esc(o.address));
+ if(st(o)==="confirmed")bits.push("نسبة "+o.pct+"% = "+money(o.fee||0));
+ if(o.note)bits.push(esc(o.note));
+ const ex=[];if(o.phone)ex.push('<a class="lnk" href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>');
+ if(o.details)ex.push('<span class="muted small">'+esc(o.details)+'</span>');
+ if(o.hasReceipt&&canMgr)ex.push('<button class="tg" data-a="showRcpt" data-id="'+esc(o.id)+'">'+ico("camera",13)+' الرسيت</button>');
+ if(o.noReceipt)ex.push('<span class="pill warn">مفيش رسيت: '+esc(o.noReceipt)+'</span>');
+ const l=locLink(o);if(l)ex.push(l);
+ return '<div class="it" style="align-items:flex-start"><div class="info"><strong>'+esc(cname(o))+(o.amount!=null?' — '+money(o.amount):'')+' '+pill(o)+'</strong><small>'+bits.join(" · ")+'</small>'+(ex.length?'<div class="row" style="gap:6px;margin-top:6px">'+ex.map(x=>'<span style="flex:0 0 auto">'+x+'</span>').join("")+'</div>':'')+(st(o)==="confirmed"?'<div style="margin-top:6px">'+starsBtns(o,canMgr)+'</div>':'')+'</div>'+(canMgr?'<button class="danger tg" data-a="delOrder" data-id="'+esc(o.id)+'">حذف</button>':'')+'</div>';
+}
+function orderList(l,canMgr,title){return '<div class="card"><h2>'+(title||"الأوردرات")+'</h2>'+(l.length?l.map(o=>orderRow(o,canMgr)).join(""):'<div class="empty">مفيش أوردرات في الفترة دي</div>')+'</div>'}
 
+/* ---- فورم الطيار (أوردر جديد أو الرد على أوردر مُسند) ---- */
+function courierForm(k,isNew){
+ return (isNew?'<div class="field"><label>العنوان / راح فين *</label><input id="fa-'+k+'" placeholder="المكان اللي وصّلت له"></div>':'')+
+ '<div class="field"><label>سعر الأوردر *</label><input id="fp-'+k+'" type="number" inputmode="decimal" placeholder="0"></div>'+
+ '<div class="field"><label>الرسيت</label><select id="fm-'+k+'" data-ch="mode" data-k="'+k+'"><option value="yes">فيه رسيت — هصوّره</option><option value="no">مفيش رسيت — هكتب السبب</option></select></div>'+
+ '<div class="field" id="fr-'+k+'"><label>صوّر الرسيت</label><label class="filebtn">'+ico("camera",18)+' <span id="fl-'+k+'">اختار / صوّر</span><input id="fi-'+k+'" type="file" accept="image/*" capture="environment" data-ch="file" data-k="'+k+'"></label></div>'+
+ '<div class="field" id="fn-wrap-'+k+'" style="display:none"><label>سبب إنه مفيش رسيت *</label><input id="fx-'+k+'" placeholder="مثلاً: المطعم مداش رسيت"></div>'+
+ '<div class="field"><label>ملاحظة (اختياري)</label><input id="fn-'+k+'" placeholder="أي تفاصيل"></div>'+
+ '<div class="row" style="margin-bottom:8px"><button class="secondary" data-a="getLoc" data-k="'+k+'" style="display:flex;gap:6px;justify-content:center;align-items:center">'+ico("pin",16)+' <span id="ls-'+k+'">أبعت موقعي</span></button></div>'+
+ '<button class="primary" data-a="subOrder" data-k="'+k+'" style="width:100%">إرسال للمكتب</button>';
+}
+
+/* ===== شاشات المدير ===== */
 function viewOrders(){
- const l=filtered();let h='<div class="card"><h2>تسجيل أوردر جديد</h2>';
+ const pend=S.orders.filter(o=>st(o)==="pending").sort((a,b)=>(a.submittedAt||a.ts||0)-(b.submittedAt||b.ts||0));
+ let h="";
+ if(pend.length){h+='<div class="card pend"><h2>⏳ في انتظار تأكيدك ('+pend.length+')</h2>'+pend.map(o=>{
+  const ex=[];if(o.hasReceipt)ex.push('<button class="tg" data-a="showRcpt" data-id="'+esc(o.id)+'">'+ico("camera",13)+' شوف الرسيت</button>');
+  if(o.noReceipt)ex.push('<span class="pill warn">مفيش رسيت: '+esc(o.noReceipt)+'</span>');const l=locLink(o);if(l)ex.push(l);
+  return '<div class="pitem"><strong>'+esc(cname(o))+'</strong><small class="muted" style="display:block">'+esc(o.date||"")+(o.address?" · "+esc(o.address):"")+(o.note?" · "+esc(o.note):"")+(o.phone?' · '+esc(o.phone):'')+'</small>'+(o.details?'<small class="muted" style="display:block">'+esc(o.details)+'</small>':'')+
+  (ex.length?'<div class="row" style="gap:6px;margin:6px 0">'+ex.map(x=>'<span style="flex:0 0 auto">'+x+'</span>').join("")+'</div>':'')+
+  '<div class="row"><div class="field" style="margin:4px 0"><label>السعر</label><input id="pa-'+esc(o.id)+'" type="number" inputmode="decimal" value="'+(o.amount||"")+'"></div><div class="field" style="margin:4px 0"><label>نسبة المكتب %</label><input id="pp-'+esc(o.id)+'" type="number" inputmode="decimal" value="'+(o.pct!=null?o.pct:S.pct)+'"></div></div>'+
+  '<div class="row"><button class="success" data-a="confirm" data-id="'+esc(o.id)+'">✔ تأكيد</button><button class="danger" data-a="reject" data-id="'+esc(o.id)+'">✕ رفض</button></div></div>'}).join("")+'</div>'}
+ if(S.couriers.length)h+='<div class="card"><h2>🛵 الطيارين دلوقتي</h2>'+S.couriers.map(c=>{const a=activeOf(c.id),n=a.length;return '<div class="it"><div class="avatar">'+esc((c.name||"?").trim().charAt(0))+'</div><div class="info"><strong>'+esc(c.name)+'</strong><small>'+(n?a.map(o=>esc(o.address||o.customerName||"—")).join(" · "):"مستني أوردر")+'</small></div><span class="pill '+(n===0?"ok":n===1?"warn":"bad")+'">'+cntTxt(n)+'</span></div>'}).join("")+'</div>';
+ h+='<div class="card"><h2>تسجيل / إسناد أوردر</h2>';
  if(!S.couriers.length)h+='<div class="empty">ضيف طيارين الأول من تبويب "الطيارين"</div>';
- else h+='<div class="field"><label>الطيار</label><select id="oc">'+S.couriers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join("")+'</select></div><div class="row"><div class="field"><label>سعر الأوردر</label><input id="oa" type="number" inputmode="decimal" placeholder="0"></div><div class="field"><label>نسبة المكتب %</label><input id="op" type="number" inputmode="decimal" value="'+S.pct+'"></div></div><div class="field"><label>ملاحظة (اختياري)</label><input id="on" placeholder="عميل / مكان"></div><button class="primary" data-a="addOrder" style="width:100%">تسجيل الأوردر</button>';
- return h+'</div>'+rangeBar()+statGrid(sum(l))+orderList(l,true);
+ else h+='<div class="field"><label>الطيار</label><select id="oc">'+S.couriers.map(c=>{const n=activeOf(c.id).length;return '<option value="'+esc(c.id)+'">'+esc(c.name)+' ('+cntTxt(n)+')</option>'}).join("")+'</select></div><div class="field"><label>الحالة</label><select id="os"><option value="confirmed">تم التوصيل — أوردر مؤكد</option><option value="assigned">إسناد للطيار دلوقتي (لسه في الطريق)</option></select></div><div class="row"><div class="field"><label>سعر الأوردر (اختياري لو إسناد)</label><input id="oa" type="number" inputmode="decimal" placeholder="0"></div><div class="field"><label>نسبة المكتب %</label><input id="op" type="number" inputmode="decimal" value="'+S.pct+'"></div></div><div class="field"><label>العنوان (اختياري)</label><input id="oad" placeholder="راح فين"></div><div class="field"><label>ملاحظة (اختياري)</label><input id="on" placeholder="تفاصيل"></div><button class="primary" data-a="addOrder" style="width:100%">تسجيل / إسناد الأوردر</button>';
+ h+='</div>';
+ const all=ranged(),l=all.filter(o=>st(o)!=="pending");
+ return h+rangeBar()+statGrid(sum(confirmed(all)))+orderList(l,true);
+}
+function viewRequests(){
+ const nw=S.requests.filter(r=>r.status==="new").sort((a,b)=>(b.ts||0)-(a.ts||0)),old=S.requests.filter(r=>r.status!=="new").sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,8);
+ const link=baseUrl()+"#order";
+ let h='<div class="card"><h2>رابط العملاء</h2><p class="muted small">ابعت الرابط ده لأي عميل على الواتس. بيفتحه ويكتب عنوانه وطلبه ورقمه وبيوصلك هنا فوراً.</p><div class="row"><input readonly value="'+esc(link)+'" dir="ltr" onclick="this.select()"><button class="secondary s" data-a="copy" data-v="'+esc(link)+'">'+ico("copy",16)+'</button></div></div>';
+ h+='<div class="card"><h2>طلبات العملاء الجديدة ('+nw.length+')</h2>'+(nw.length?nw.map(r=>
+  '<div class="pitem"><strong>'+esc(r.name||"عميل")+'</strong> <span class="muted small">'+hm(r.ts)+'</span><div style="margin:4px 0"><a class="lnk" href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a></div><div class="small">📍 '+esc(r.address)+'</div><div class="small" style="margin-top:4px"><b>الطلب:</b> '+esc(r.item)+'</div>'+(r.details?'<div class="small muted">'+esc(r.details)+'</div>':'')+
+  '<div class="row" style="margin-top:8px"><select id="rc-'+esc(r.id)+'">'+(S.couriers.length?S.couriers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+' ('+cntTxt(activeOf(c.id).length)+')</option>').join(""):'<option value="">— مفيش طيارين —</option>')+'</select><button class="primary s" data-a="assign" data-id="'+esc(r.id)+'">إسناد لطيار</button><button class="danger s" data-a="delReq" data-id="'+esc(r.id)+'">حذف</button></div></div>').join(""):'<div class="empty">مفيش طلبات جديدة</div>')+'</div>';
+ if(old.length)h+='<div class="card"><h2>آخر طلبات اتعاملت</h2>'+old.map(r=>'<div class="it"><div class="info"><strong>'+esc(r.name||"عميل")+'</strong><small>'+esc(r.address)+' · '+hm(r.ts)+'</small></div><span class="pill ok">اتسند</span></div>').join("")+'</div>';
+ return h;
 }
 function viewCouriers(){
  let h='<div class="card"><h2>طيار جديد</h2><div class="row"><div class="field"><label>الاسم</label><input id="cn" placeholder="اسم الطيار"></div><div class="field"><label>الموبايل</label><input id="cp" inputmode="tel" placeholder="01xxxxxxxxx"></div></div><button class="primary" data-a="addCourier" style="width:100%">إضافة الطيار</button></div>';
@@ -226,41 +344,76 @@ function viewCouriers(){
    inner='<div style="margin-top:8px">'+items.map((i,ix)=>'<div class="it"><span>'+esc(i.n)+'</span><div class="row s"><button class="tg '+(i.t?"on":"")+'" data-a="tgItem" data-id="'+esc(c.id)+'" data-ix="'+ix+'">'+(i.t?"✔ خدها":"ماخدهاش")+'</button><button class="tg x" data-a="rmItem" data-id="'+esc(c.id)+'" data-ix="'+ix+'">✕</button></div></div>').join("")+'</div>'+
    '<div class="row" style="margin-top:8px"><input id="ni-'+esc(c.id)+'" placeholder="عهدة جديدة"><button class="secondary s" data-a="addItem" data-id="'+esc(c.id)+'">إضافة</button></div>';
    inner+=acc?'<div class="it" style="margin-top:6px"><span class="small">حساب الدخول: <b dir="ltr">'+esc(showLogin(acc.login||""))+'</b> '+(acc.active?'<span class="g">شغال</span>':'<span class="r">موقوف</span>')+'</span><button class="secondary s" data-a="accSet" data-id="'+esc(acc.id)+'" data-on="'+(acc.active?0:1)+'">'+(acc.active?"إيقاف":"تشغيل")+'</button></div>'
-   :'<div class="notice" style="margin:10px 0 6px">اعمل حساب للطيار عشان يشوف أوردراته وعهدته:</div><div class="row"><input id="au-'+esc(c.id)+'" placeholder="اسم مستخدم" autocapitalize="none" dir="ltr"><input id="ap-'+esc(c.id)+'" type="password" placeholder="كلمة مرور"></div><button class="primary" data-a="mkAcc" data-id="'+esc(c.id)+'" style="width:100%;margin-top:8px">إنشاء حساب</button>';
+   :'<div class="notice" style="margin:10px 0 6px">اعمل حساب للطيار عشان يسجّل أوردراته ويشوف عهدته:</div><div class="row"><input id="au-'+esc(c.id)+'" placeholder="اسم مستخدم" autocapitalize="none" dir="ltr"><input id="ap-'+esc(c.id)+'" type="password" placeholder="كلمة مرور"></div><button class="primary" data-a="mkAcc" data-id="'+esc(c.id)+'" style="width:100%;margin-top:8px">إنشاء حساب</button>';
   }
-  return '<div class="card"><div class="it" style="border:0;padding:0"><div class="avatar">'+esc((c.name||"?").trim().charAt(0))+'</div><div class="info"><strong>'+esc(c.name)+'</strong><small>'+esc(c.phone||"")+' · عهدة: '+items.filter(i=>i.t).length+'/'+items.length+'</small></div><div class="row s"><button class="secondary" data-a="openC" data-id="'+esc(c.id)+'">'+(isOpen?"إخفاء":"التفاصيل")+'</button><button class="danger" data-a="delC" data-id="'+esc(c.id)+'">حذف</button></div></div>'+inner+'</div>';
+  return '<div class="card"><div class="it" style="border:0;padding:0"><div class="avatar">'+esc((c.name||"?").trim().charAt(0))+'</div><div class="info"><strong>'+esc(c.name)+'</strong><small>'+esc(c.phone||"")+' · عهدة: '+items.filter(i=>i.t).length+'/'+items.length+' · '+cntTxt(activeOf(c.id).length)+'</small><div>'+rateTxt(courierRate(c.id))+'</div></div><div class="row s"><button class="secondary" data-a="openC" data-id="'+esc(c.id)+'">'+(isOpen?"إخفاء":"التفاصيل")+'</button><button class="danger" data-a="delC" data-id="'+esc(c.id)+'">حذف</button></div></div>'+inner+'</div>';
  }).join("");
  if(!S.couriers.length)h+='<div class="card empty">لسه مفيش طيارين</div>';
  return h;
 }
 function viewReport(){
- const l=filtered(),s=sum(l),by={};l.forEach(o=>{(by[o.cid]||(by[o.cid]=[])).push(o)});
- return rangeBar()+statGrid(s)+'<div class="card"><h2>نسبة المكتب الافتراضية</h2><div class="row"><input id="gp" type="number" value="'+S.pct+'"><button class="primary s" data-a="savePct">حفظ</button></div></div>'+
- '<div class="card over"><h2>حساب كل طيار</h2><table><tr><th align="right">الطيار</th><th>أوردرات</th><th>الإجمالي</th><th>المكتب</th><th>الصافي</th></tr>'+
- Object.keys(by).map(id=>{const x=sum(by[id]);return '<tr><td>'+esc(cname(by[id][0]))+'</td><td align="center">'+x.n+'</td><td align="center">'+money(x.total)+'</td><td align="center" class="g">'+money(x.fee)+'</td><td align="center">'+money(x.net)+'</td></tr>'}).join("")+
- '<tr style="font-weight:800"><td>التوتال</td><td align="center">'+s.n+'</td><td align="center">'+money(s.total)+'</td><td align="center" class="g">'+money(s.fee)+'</td><td align="center">'+money(s.net)+'</td></tr></table></div>';
+ const all=ranged(),cf=confirmed(all),s=sum(cf),by={};cf.forEach(o=>{(by[o.cid]||(by[o.cid]=[])).push(o)});
+ const lbl={today:"النهارده",week:"آخر ٧ أيام",month:"الشهر ده",custom:(S.from||"…")+" ← "+(S.to||"…"),all:"كل الفترة"}[S.range];
+ let h=rangeBar()+'<div class="card"><h2>التوتال — '+esc(lbl)+'</h2>'+statGrid(s).replace('class="grid"','class="grid" style="margin:0"')+'</div>';
+ const ids=Object.keys(by);
+ h+=ids.length?ids.map(id=>{
+  const l=by[id],x=sum(l),un=sum(l.filter(o=>!o.settled)),r=courierRate(id);
+  return '<div class="card"><div class="it" style="border:0;padding:0 0 8px"><div class="avatar">'+esc((cname(l[0])||"?").charAt(0))+'</div><div class="info"><strong>'+esc(cname(l[0]))+'</strong><div>'+rateTxt(r)+'</div></div></div>'+
+  '<div class="reportrow"><span>أوردرات</span><strong>'+x.n+'</strong></div><div class="reportrow"><span>إجمالي الأوردرات</span><strong>'+money(x.total)+'</strong></div><div class="reportrow"><span>نسبة المكتب</span><strong class="g">'+money(x.fee)+'</strong></div><div class="reportrow"><span>صافي الطيار</span><strong>'+money(x.net)+'</strong></div>'+
+  '<div class="notice" style="margin:8px 0">'+(un.n?'غير متصفّي: <b>'+un.n+'</b> أوردر · إجمالي '+money(un.total)+' · للمكتب <b>'+money(un.fee)+'</b> · صافي الطيار '+money(un.net):'✔ كله متصفّي')+'</div>'+
+  (un.n?'<button class="primary" data-a="settle" data-id="'+esc(id)+'" style="width:100%">تصفية الحساب</button>':'')+'</div>'}).join(""):'<div class="card empty">مفيش أوردرات مؤكدة في الفترة دي</div>';
+ const hist=S.settles.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,8);
+ if(hist.length)h+='<div class="card"><h2>آخر التصفيات</h2>'+hist.map(x=>'<div class="it"><div class="info"><strong>'+esc(x.cname||"—")+' — '+x.n+' أوردر</strong><small>'+esc(x.from||"")+' ← '+esc(x.to||"")+' · للمكتب '+money(x.fee)+' · صافي '+money(x.net)+'</small></div></div>').join("")+'</div>';
+ const ra=avg(S.ratings.map(r=>r.stars)),rl=S.ratings.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,6);
+ h+='<div class="card"><h2>تقييم المكتب</h2><div>'+rateTxt(ra)+'</div>'+(rl.length?rl.map(r=>'<div class="it"><div class="info"><strong><span class="stars">'+"★".repeat(r.stars)+'</span></strong>'+(r.comment?'<small>'+esc(r.comment)+'</small>':'')+'</div><span class="muted small">'+hm(r.ts)+'</span></div>').join(""):'<div class="empty">لسه مفيش تقييمات. ابعت رابط التقييم للعملاء من الإعدادات.</div>')+'</div>';
+ return h;
 }
+
+/* ===== شاشات الطيار ===== */
 function viewHome(){
- const c=S.couriers[0],l=filtered(),items=(c&&c.items)||[];
- return rangeBar()+statGrid(sum(l))+'<div class="card"><h2>عهدتي</h2>'+(items.length?items.map(i=>'<div class="it"><span>'+esc(i.n)+'</span><span class="'+(i.t?"g":"muted")+'">'+(i.t?"✔ مستلمها":"ماخدهاش")+'</span></div>').join(""):'<div class="empty">مفيش عهدة</div>')+'</div>'+orderList(l,false);
+ const c=S.couriers[0],items=(c&&c.items)||[],all=ranged();
+ const asg=S.orders.filter(o=>st(o)==="assigned").sort((a,b)=>(a.ts||0)-(b.ts||0));
+ const mine=S.orders.filter(o=>st(o)==="pending"||st(o)==="rejected").sort((a,b)=>(b.ts||0)-(a.ts||0));
+ let h='<div class="card"><div class="row" style="justify-content:space-between"><strong>تقييمي</strong><span>'+rateTxt(courierRate(session.courierId))+'</span></div></div>';
+ if(asg.length)h+='<div class="card pend"><h2>📦 أوردرات مُسندة ليك ('+asg.length+')</h2>'+asg.map(o=>'<div class="pitem"><strong>'+esc(o.customerName||"عميل")+'</strong><div class="small" style="margin:4px 0">📍 '+esc(o.address||"")+'</div><div class="small"><b>الطلب:</b> '+esc(o.details||"")+'</div>'+(o.phone?'<div style="margin:6px 0"><a class="lnk" href="tel:'+esc(o.phone)+'">📞 '+esc(o.phone)+'</a></div>':'')+'<div style="margin-top:8px">'+courierForm(esc(o.id),false)+'</div></div>').join("")+'</div>';
+ h+='<div class="card"><h2>تسجيل أوردر جديد</h2>'+courierForm("new",true)+'</div>';
+ if(mine.length)h+=orderList(mine,false,"أوردراتي (انتظار / مرفوضة)");
+ h+=rangeBar()+statGrid(sum(confirmed(all)));
+ h+='<div class="card"><h2>عهدتي</h2>'+(items.length?items.map(i=>'<div class="it"><span>'+esc(i.n)+'</span><span class="'+(i.t?"g":"muted")+'">'+(i.t?"✔ مستلمها":"ماخدهاش")+'</span></div>').join(""):'<div class="empty">مفيش عهدة</div>')+'</div>';
+ return h+orderList(all.filter(o=>st(o)==="confirmed"),false,"أوردراتي المؤكدة");
 }
 function viewSettings(){
  const roleL=isM()?(isOwner()?"مالك":"مدير"):"طيار";
  let h='<div class="card"><h2>الحساب</h2><div class="reportrow"><span>الاسم</span><strong>'+esc(session.name)+'</strong></div><div class="reportrow"><span>اسم الدخول</span><strong dir="ltr">'+esc(session.login)+'</strong></div><div class="reportrow"><span>الصلاحية</span><strong>'+roleL+'</strong></div>'+
  '<div class="field"><label>كلمة المرور الحالية</label><input id="pw0" type="password" autocomplete="current-password"></div><div class="field"><label>كلمة المرور الجديدة</label><input id="pw1" type="password" autocomplete="new-password"></div><button class="secondary" data-a="chPw" style="width:100%">تغيير كلمة المرور</button></div>';
  if(isM()){
+  h+='<div class="card"><h2>روابط للعملاء</h2><div class="field"><label>رابط الطلب</label><div class="row"><input readonly dir="ltr" value="'+esc(baseUrl()+"#order")+'" onclick="this.select()"><button class="secondary s" data-a="copy" data-v="'+esc(baseUrl()+"#order")+'">'+ico("copy",16)+'</button></div></div><div class="field"><label>رابط تقييم المكتب</label><div class="row"><input readonly dir="ltr" value="'+esc(baseUrl()+"#rate")+'" onclick="this.select()"><button class="secondary s" data-a="copy" data-v="'+esc(baseUrl()+"#rate")+'">'+ico("copy",16)+'</button></div></div></div>';
   const mg=S.users.filter(u=>u.role==="manager");
   h+='<div class="card"><h2>المديرين والملكية</h2>'+mg.map(u=>{
    const own=u.id===S.owner,me=u.id===session.uid;
    return '<div class="it"><div class="info"><strong>'+esc(u.name||"")+(own?' <span class="pill own">المالك</span>':'')+(me?' <span class="pill">أنت</span>':'')+'</strong><small dir="ltr" style="display:block;text-align:right">'+esc(showLogin(u.login||""))+(u.active===false?" · موقوف":"")+'</small></div>'+
    (isOwner()&&!own?'<div class="row s"><button class="primary" style="padding:8px 10px;font-size:12px" data-a="transfer" data-id="'+esc(u.id)+'">نقل الملكية</button><button class="secondary" style="padding:8px 10px;font-size:12px" data-a="accSet" data-id="'+esc(u.id)+'" data-on="'+(u.active===false?1:0)+'">'+(u.active===false?"تشغيل":"إيقاف")+'</button></div>':'')+'</div>'}).join("")||'<div class="empty">—</div>';
-  if(isOwner())h+='<div class="notice" style="margin:10px 0">المالك بس هو اللي يضيف مديرين ويقدر ينقل الملكية. بعد النقل المالك الجديد يقدر يوقف حسابك أو يسيبه.</div><div class="row"><input id="mn" placeholder="اسم المدير"><input id="mu" placeholder="اسم المستخدم" autocapitalize="none" dir="ltr"></div><div class="row" style="margin-top:8px"><input id="mp" type="password" placeholder="كلمة المرور"><button class="secondary s" data-a="addMgr">إضافة مدير</button></div>';
+  if(isOwner())h+='<div class="notice" style="margin:10px 0">المالك بس هو اللي يضيف مديرين ويقدر ينقل الملكية.</div><div class="row"><input id="mn" placeholder="اسم المدير"><input id="mu" placeholder="اسم المستخدم" autocapitalize="none" dir="ltr"></div><div class="row" style="margin-top:8px"><input id="mp" type="password" placeholder="كلمة المرور"><button class="secondary s" data-a="addMgr">إضافة مدير</button></div>';
   else h+='<div class="notice" style="margin-top:10px">نقل الملكية وإضافة المديرين من حساب المالك فقط.</div>';
-  h+='</div><div class="card"><h2>نسخة احتياطية</h2><p class="muted small">نزّل نسخة من الطيارين والأوردرات والإعدادات في ملف.</p><button class="secondary" data-a="backup" style="width:100%">تنزيل نسخة احتياطية</button></div>';
+  h+='</div><div class="card"><h2>نسخة احتياطية</h2><p class="muted small">نزّل نسخة من الطيارين والأوردرات والتصفيات في ملف.</p><button class="secondary" data-a="backup" style="width:100%">تنزيل نسخة احتياطية</button></div>';
+  h+='<div class="card"><h2>نسبة المكتب الافتراضية</h2><div class="row"><input id="gp" type="number" value="'+S.pct+'"><button class="primary s" data-a="savePct">حفظ</button></div></div>';
  }
  h+='<div class="card"><h2>التطبيق</h2><button class="secondary" data-a="refreshApp" style="width:100%;display:flex;gap:8px;justify-content:center;align-items:center">'+ico("refresh",18)+' تحديث التطبيق من الأول</button><button class="danger" data-a="logout" style="width:100%;margin-top:8px;display:flex;gap:8px;justify-content:center;align-items:center">'+ico("logout",18)+' تسجيل خروج</button><div class="foot">برق دليفري · نسخة '+APP_VERSION+'</div></div>';
  return h;
 }
+
+/* ===== شاشات العميل (من غير تسجيل دخول) ===== */
+function starPick(){let h='<div class="rate big" style="justify-content:center;display:flex;gap:6px;margin:10px 0">';for(let n=1;n<=5;n++)h+='<button class="st '+(n<=CUST.stars?"on":"")+'" data-a="cstar" data-n="'+n+'">★</button>';return h+'</div>'}
+function rateCard(){return CUST.rated?'<div class="card"><h2>شكراً على تقييمك ❤️</h2></div>':'<div class="card"><h2>قيّم المكتب</h2><p class="muted small">رأيك بيساعدنا نكون أحسن</p>'+starPick()+'<div class="field"><label>تعليق (اختياري)</label><input id="rt-c" maxlength="300" placeholder="قولنا رأيك"></div><button class="primary" data-a="sendRate" style="width:100%">إرسال التقييم</button></div>'}
+function custView(){
+ const head='<div class="login"><div class="loginlogo"><h1>برق <span>دليفري</span></h1><p>اطلب دليفري · BARQ DELIVERY</p></div>';
+ const foot='<div class="foot"><a class="lnk" href="#" data-a="staff">دخول الموظفين</a></div></div>';
+ if(location.hash==="#rate")return head+rateCard()+foot;
+ if(CUST.sent)return head+'<div class="card"><h2>✅ اتبعت طلبك للمكتب</h2><p class="muted">هيتواصلوا معاك على الرقم اللي كتبته قريب.</p><button class="secondary" data-a="again" style="width:100%">طلب تاني</button></div>'+rateCard()+foot;
+ return head+'<div class="card"><h2>ابعت طلبك للمكتب</h2><div class="field"><label>اسمك (اختياري)</label><input id="cq-n" maxlength="60" placeholder="الاسم"></div><div class="field"><label>رقم التليفون *</label><input id="cq-p" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr"></div><div class="field"><label>العنوان *</label><input id="cq-a" maxlength="300" placeholder="المنطقة / الشارع / العمارة"></div><div class="field"><label>عايز إيه؟ *</label><input id="cq-i" maxlength="600" placeholder="الطلب"></div><div class="field"><label>تفاصيل إضافية (اختياري)</label><input id="cq-d" maxlength="600" placeholder="أي توضيح"></div><input id="cq-w" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="primary" data-a="sendReq">إرسال الطلب</button></div>'+foot;
+}
+
+/* ===== العرض ===== */
 function loginView(){
  const setup=ownerExists===false;
  return '<div class="login"><div class="loginlogo"><h1>برق <span>دليفري</span></h1><p>BARQ DELIVERY · ORDERS · COURIERS</p></div><div class="card"><h2>'+(setup?'أول مرة <span style="color:#ff9b28">/</span> حساب المدير':'أهلاً بيك <span style="color:#ff9b28">/</span> تسجيل الدخول')+'</h2>'+
@@ -268,23 +421,27 @@ function loginView(){
  '<div class="field"><label>اسم المستخدم</label><input id="un" placeholder="username" autocapitalize="none" autocomplete="username" dir="ltr"></div><div class="field"><label>كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" dir="ltr"></div>'+
  '<button class="primary" data-a="login">'+(setup?"إنشاء حساب المدير":"دخول")+'</button><div class="foot">نسخة '+APP_VERSION+'</div></div></div>';
 }
-function typing(){const a=document.activeElement;return !!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)&&document.getElementById("root").contains(a))}
-function render(){
+function splash(){return '<div class="splash"><div class="ball"></div><h1>برق <span>دليفري</span></h1><p>جاري التحميل…</p></div>'}
+function render(force){
  if(!ready)return;
- if(typing()&&session){dirty=true;return}
+ if(!force&&typing()){dirty=true;return}
  const root=document.getElementById("root");
- if(!session){root.innerHTML=loginView();return}
- const m=isM();
- const items=m?[["orders","orders","الأوردرات"],["couriers","bike","الطيارين"],["report","chart","الحسابات"],["settings","gear","الإعدادات"]]:[["home","orders","أوردراتي"],["settings","gear","الإعدادات"]];
+ if(cust()){root.innerHTML=custView();return}
+ if(!session){if(authPending){root.innerHTML=splash();return}checkOwner();root.innerHTML=loginView();return}
+ const m=isM(),np=S.orders.filter(o=>st(o)==="pending").length,nr=S.requests.filter(r=>r.status==="new").length;
+ const items=m?[["orders","orders","الأوردرات",np],["requests","inbox","الطلبات",nr],["couriers","bike","الطيارين",0],["report","chart","الحسابات",0],["settings","gear","الإعدادات",0]]:[["home","orders","أوردراتي",0],["settings","gear","الإعدادات",0]];
  if(!items.some(i=>i[0]===S.tab))S.tab=items[0][0];
- const page=S.tab==="orders"?viewOrders():S.tab==="couriers"?viewCouriers():S.tab==="report"?viewReport():S.tab==="settings"?viewSettings():viewHome();
- root.innerHTML='<header class="appbar"><div class="brand"><div class="ball" role="img" aria-label="برق دليفري"></div><div><h1>برق دليفري</h1><p>إدارة الطيارين والأوردرات والعهدة</p></div></div><div class="topline"><span>'+esc(session.name)+' · '+(m?(isOwner()?"المالك":"مدير"):"طيار")+'</span><span class="topbtns"><button class="secondary iconbtn" title="تحديث" data-a="refreshApp">'+ico("refresh",17)+'</button><button class="secondary iconbtn" title="خروج" data-a="logout">'+ico("logout",17)+'</button></span></div></header><main class="wrap">'+page+'</main><nav class="nav">'+items.map(i=>'<button class="'+(S.tab===i[0]?"on":"")+'" data-a="go" data-t="'+i[0]+'"><span class="nic">'+ico(i[1],21)+'</span><span class="nl">'+i[2]+'</span></button>').join("")+'</nav>';
+ const page=S.tab==="orders"?viewOrders():S.tab==="requests"?viewRequests():S.tab==="couriers"?viewCouriers():S.tab==="report"?viewReport():S.tab==="settings"?viewSettings():viewHome();
+ const sy=window.scrollY;
+ root.innerHTML='<header class="appbar"><div class="brand"><div class="ball" role="img" aria-label="برق دليفري"></div><div><h1>برق دليفري</h1><p>إدارة الطيارين والأوردرات والعهدة</p></div></div><div class="topline"><span>'+esc(session.name)+' · '+(m?(isOwner()?"المالك":"مدير"):"طيار")+'</span><span class="topbtns"><button class="secondary iconbtn" title="تحديث" data-a="refreshApp">'+ico("refresh",17)+'</button><button class="secondary iconbtn" title="خروج" data-a="logout">'+ico("logout",17)+'</button></span></div></header>'+(navigator.onLine?'':'<div class="offbar">أوفلاين — التطبيق شغال والتسجيلات هتتبعت أول ما النت يرجع</div>')+'<main class="wrap">'+page+'</main><nav class="nav">'+items.map(i=>'<button class="'+(S.tab===i[0]?"on":"")+'" data-a="go" data-t="'+i[0]+'"><span class="nic">'+ico(i[1],21)+(i[3]?'<b class="bdg">'+i[3]+'</b>':'')+'</span><span class="nl">'+i[2]+'</span></button>').join("")+'</nav>';
+ if(!force)window.scrollTo(0,sy);
 }
 
 /* ===== الأوامر ===== */
 const ACT={
  login:()=>doLogin(),
- go:d=>{S.tab=d.t;try{sessionStorage.setItem("tab",d.t)}catch(e){}render();scrollTo(0,0)},
+ staff:()=>{history.replaceState(null,"",baseUrl());render(true)},
+ go:d=>{S.tab=d.t;try{sessionStorage.setItem("tab",d.t)}catch(e){}render(true);scrollTo(0,0)},
  logout:()=>{if(confirm("تسجيل خروج؟"))auth.signOut()},
  refreshApp:async()=>{
   toast("جاري تحديث التطبيق...");
@@ -292,26 +449,65 @@ const ACT={
   try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}
   setTimeout(()=>location.reload(),300);
  },
- addOrder:async d=>{
-  const a=parseFloat(val("oa"));let p=parseFloat(val("op"));
+ copy:async d=>{try{await navigator.clipboard.writeText(d.v);toast("اتنسخ ✓")}catch(e){prompt("انسخ الرابط:",d.v)}},
+ /* المدير */
+ addOrder:async()=>{
+  const mode=val("os")||"confirmed",cid=document.getElementById("oc").value,c=getC(cid),a=parseFloat(val("oa"));
+  if(mode==="assigned"){
+   if(!val("oad")){toast("اكتب العنوان اللي رايحله");return}
+   put("orders",{id:uid(),cid,cname:c?c.name:"",status:"assigned",src:"manager",address:val("oad"),details:val("on"),...(a>0?{amount:a}:{}),date:today(),ts:Date.now()});
+   ["oa","on","oad"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});toast("اتسند لـ "+(c?c.name:"الطيار")+" ✓");return;
+  }
+  let p=parseFloat(val("op"));
   if(!(a>0)){toast("اكتب سعر الأوردر");return}
   if(isNaN(p)||p<0||p>100)p=S.pct;
-  const cid=document.getElementById("oc").value,c=getC(cid);
-  await put("orders",{id:uid(),cid,cname:c?c.name:"",amount:a,pct:p,fee:Math.round(a*p)/100,note:val("on"),date:today(),ts:Date.now()});
+  put("orders",{id:uid(),cid,cname:c?c.name:"",amount:a,pct:p,fee:Math.round(a*p)/100,note:val("on"),address:val("oad"),status:"confirmed",src:"manager",date:today(),ts:Date.now()});
   if(p!==S.pct)setPct(p);
-  ["oa","on"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});toast("اتسجل الأوردر ✓");
+  ["oa","on","oad"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});toast("اتسجل الأوردر ✓");
  },
- delOrder:d=>{if(confirm("تحذف الأوردر؟"))del("orders",d.id)},
+ delOrder:d=>{if(confirm("تحذف الأوردر؟")){del("orders",d.id);del("receipts",d.id)}},
+ confirm:async d=>{
+  const a=parseFloat(val("pa-"+d.id));let p=parseFloat(val("pp-"+d.id));
+  if(!(a>0)){toast("اكتب السعر");return}
+  if(isNaN(p)||p<0||p>100)p=S.pct;
+  await upd("orders",d.id,{status:"confirmed",amount:a,pct:p,fee:Math.round(a*p)/100,confirmedAt:Date.now(),date:(S.orders.find(o=>o.id===d.id)||{}).date||today()});toast("اتأكد ✓");
+ },
+ reject:d=>{if(confirm("ترفض الأوردر ده؟"))upd("orders",d.id,{status:"rejected"})},
+ rate:d=>upd("orders",d.id,{crate:+d.n}),
+ showRcpt:async d=>{
+  try{const s=await store.doc("receipts/"+d.id).get();const img=s.exists?s.data().img:"";
+   if(!/^data:image\//.test(img||"")){toast("مفيش صورة للرسيت");return}
+   const ov=document.createElement("div");ov.className="imgov";ov.innerHTML='<img alt="الرسيت"><button class="primary">إغلاق</button>';ov.querySelector("img").src=img;ov.onclick=()=>ov.remove();document.body.appendChild(ov);
+  }catch(e){toast(fbErr(e))}
+ },
+ assign:async d=>{
+  const r=S.requests.find(x=>x.id===d.id),cid=val("rc-"+d.id),c=getC(cid);
+  if(!r||!c){toast("اختار طيار الأول");return}
+  const oid=uid(),b=store.batch();
+  b.set(store.doc("orders/"+oid),{cid,cname:c.name,status:"assigned",src:"request",reqId:r.id,customerName:r.name||"",phone:r.phone,address:r.address,details:r.item+(r.details?" — "+r.details:""),date:today(),ts:Date.now()});
+  b.update(store.doc("requests/"+r.id),{status:"assigned"});
+  b.commit().catch(e=>toast(fbErr(e)));toast("اتسند لـ "+c.name+" ✓");
+ },
+ delReq:d=>{if(confirm("تحذف الطلب؟"))del("requests",d.id)},
+ settle:async d=>{
+  const l=confirmed(ranged()).filter(o=>o.cid===d.id&&!o.settled);if(!l.length)return;
+  const x=sum(l),c=getC(d.id),dates=l.map(o=>o.date).sort();
+  if(!confirm("تصفية حساب "+(c?c.name:"")+"؟\n"+x.n+" أوردر · إجمالي "+money(x.total)+"\nللمكتب "+money(x.fee)+" · صافي الطيار "+money(x.net)))return;
+  for(let i=0;i<l.length;i+=400){const b=store.batch();l.slice(i,i+400).forEach(o=>b.update(store.doc("orders/"+o.id),{settled:true,settledAt:Date.now()}));b.commit().catch(e=>toast(fbErr(e)))}
+  store.collection("settlements").add({cid:d.id,cname:c?c.name:"",from:dates[0],to:dates[dates.length-1],n:x.n,total:x.total,fee:x.fee,net:x.net,ts:Date.now(),by:session.name}).catch(e=>toast(fbErr(e)));
+  toast("اتصفّى الحساب ✓");
+ },
  addCourier:()=>{const n=val("cn");if(!n){toast("اكتب اسم الطيار");return}put("couriers",{id:uid(),name:n,phone:val("cp"),items:[{n:"شنطة",t:false},{n:"موتوسيكل",t:false},{n:"تليفون",t:false}]})},
  delC:d=>{if(confirm("تحذف الطيار؟ أوردراته القديمة هتفضل في السجل."))del("couriers",d.id)},
- openC:d=>{S.open=S.open===d.id?null:d.id;render()},
+ openC:d=>{S.open=S.open===d.id?null:d.id;render(true)},
  tgItem:d=>{const c=getC(d.id);if(!c)return;const n=clone(c);n.items[+d.ix].t=!n.items[+d.ix].t;put("couriers",n)},
  rmItem:d=>{const c=getC(d.id);if(!c)return;const n=clone(c);n.items.splice(+d.ix,1);put("couriers",n)},
  addItem:d=>{const v=val("ni-"+d.id),c=getC(d.id);if(!v||!c)return;const n=clone(c);n.items=n.items||[];n.items.push({n:v,t:false});put("couriers",n)},
  mkAcc:async(d,b)=>{const c=getC(d.id);await makeUser(c.name,val("au-"+d.id),document.getElementById("ap-"+d.id).value,{role:"courier",courierId:d.id},b)},
- accSet:d=>{store.doc("users/"+d.id).update({active:d.on==="1"}).catch(e=>toast(fbErr(e)))},
+ accSet:d=>{upd("users",d.id,{active:d.on==="1"})},
  savePct:()=>{const v=parseFloat(val("gp"));if(isNaN(v)||v<0||v>100){toast("نسبة غلط");return}setPct(v);toast("اتحفظت ✓")},
- chPw:async b=>{
+ chPw:async()=>{
+  if(!net())return;
   const o=document.getElementById("pw0").value,n=document.getElementById("pw1").value;
   if(!o||n.length<6){toast("اكتب القديمة والجديدة (٦ حروف على الأقل)");return}
   try{const u=auth.currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));await u.updatePassword(n);
@@ -319,20 +515,80 @@ const ACT={
  },
  addMgr:async b=>{if(!isOwner())return;const ok=await makeUser(val("mn")||val("mu"),val("mu"),document.getElementById("mp").value,{role:"manager"},b);if(ok)["mn","mu","mp"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""})},
  transfer:async d=>{
+  if(!net())return;
   const u=S.users.find(x=>x.id===d.id);if(!u||!isOwner())return;
   if(!confirm("هتنقل ملكية النظام لـ "+(u.name||"")+"؟ هو اللي هيبقى يتحكم في المديرين، وانت هتفضل مدير عادي."))return;
   if(!confirm("تأكيد أخير: نقل الملكية؟"))return;
   try{await store.doc("meta/owner").update({uid:d.id});toast("اتنقلت الملكية ✓")}catch(e){toast(fbErr(e))}
  },
  backup:()=>{
-  const data={app:"barq-delivery",version:APP_VERSION,exportedAt:new Date().toISOString(),pct:S.pct,couriers:S.couriers,orders:S.orders};
+  const data={app:"barq-delivery",version:APP_VERSION,exportedAt:new Date().toISOString(),pct:S.pct,couriers:S.couriers,orders:S.orders,settlements:S.settles,ratings:S.ratings};
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="barq-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();toast("اتنزلت النسخة ✓");
+ },
+ /* الطيار */
+ getLoc:d=>{
+  const k=d.k,el=document.getElementById("ls-"+k);
+  if(!navigator.geolocation){toast("الموقع مش متاح على الجهاز ده");return}
+  if(el)el.textContent="جاري تحديد الموقع...";
+  navigator.geolocation.getCurrentPosition(p=>{FORM[k]=FORM[k]||{};FORM[k].loc={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};if(el)el.textContent="تم تحديد موقعك ✓"},
+   ()=>{if(el)el.textContent="أبعت موقعي";toast("مقدرتش أحدد الموقع (اتأكد من إذن الموقع)")},{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+ },
+ subOrder:async(d,b)=>{
+  const k=d.k,isNew=k==="new",amount=parseFloat(val("fp-"+k)),mode=val("fm-"+k);
+  if(!(amount>0)){toast("اكتب سعر الأوردر");return}
+  let addr="";if(isNew){addr=val("fa-"+k);if(!addr){toast("اكتب العنوان / راح فين");return}}
+  let img=null,reason="";
+  if(mode==="no"){reason=val("fx-"+k);if(!reason){toast("اكتب سبب إنه مفيش رسيت");return}}
+  else{const f=document.getElementById("fi-"+k).files[0];if(!f){toast('صوّر الرسيت أو اختار "مفيش رسيت"');return}
+   b.disabled=true;try{img=await compress(f)}catch(e){b.disabled=false;toast("مقدرتش أقرا الصورة");return}}
+  b.disabled=true;
+  const loc=(FORM[k]&&FORM[k].loc)||null,note=val("fn-"+k),now=Date.now(),bt=store.batch();
+  const common={amount,note,noReceipt:reason,hasReceipt:!!img,submittedAt:now};if(loc)common.loc=loc;
+  let oid=k;
+  if(isNew){oid=uid();bt.set(store.doc("orders/"+oid),{...common,cid:session.courierId,cname:session.name,address:addr,status:"pending",src:"courier",date:today(),ts:now})}
+  else bt.update(store.doc("orders/"+oid),{...common,status:"pending"});
+  if(img)bt.set(store.doc("receipts/"+oid),{cid:session.courierId,img,ts:now});
+  bt.commit().catch(e=>{console.error(e);toast(fbErr(e))});
+  delete FORM[k];toast(navigator.onLine?"اتبعت للمكتب ✓ في انتظار التأكيد":"اتحفظ على جهازك ✓ وهيتبعت لما النت يرجع");
+  ["fa-","fp-","fx-","fn-"].forEach(p=>{const e=document.getElementById(p+k);if(e)e.value=""});const fi=document.getElementById("fi-"+k);if(fi)fi.value="";const fl=document.getElementById("fl-"+k);if(fl)fl.textContent="اختار / صوّر";const ls=document.getElementById("ls-"+k);if(ls)ls.textContent="أبعت موقعي";
+  b.disabled=false;
+ },
+ /* العميل */
+ sendReq:async b=>{
+  if(val("cq-w"))return;
+  const phone=val("cq-p").replace(/\s+/g,""),addr=val("cq-a"),item=val("cq-i");
+  if(phone.replace(/\D/g,"").length<8){toast("اكتب رقم تليفون صح");return}
+  if(addr.length<3){toast("اكتب العنوان");return}
+  if(item.length<2){toast("اكتب الطلب");return}
+  try{const last=+localStorage.getItem("lastReq")||0;if(Date.now()-last<45000){toast("استنى شوية قبل ما تبعت طلب تاني");return}}catch(e){}
+  if(!navigator.onLine){toast("مفيش إنترنت — جرّب لما النت يرجع");return}
+  b.disabled=true;
+  const o={phone,address:addr,item,ts:Date.now(),status:"new"},n=val("cq-n"),dt=val("cq-d");if(n)o.name=n;if(dt)o.details=dt;
+  try{await Promise.race([store.collection("requests").add(o),new Promise((_,j)=>setTimeout(()=>j({code:"timeout"}),15000))]);try{localStorage.setItem("lastReq",String(Date.now()))}catch(e){}CUST.sent=true;render(true)}catch(e){console.error(e);toast(e&&e.code==="timeout"?"النت ضعيف، لو الطلب ما وصلش جرّب تاني":"مقدرتش أبعت الطلب، جرّب تاني")}
+  b.disabled=false;
+ },
+ again:()=>{CUST.sent=false;CUST.rated=false;CUST.stars=0;render(true)},
+ cstar:d=>{CUST.stars=+d.n;document.querySelectorAll('[data-a="cstar"]').forEach(x=>x.classList.toggle("on",+x.dataset.n<=CUST.stars))},
+ sendRate:async b=>{
+  if(!(CUST.stars>=1)){toast("اختار عدد النجوم");return}
+  const o={stars:CUST.stars,who:"customer",ts:Date.now()},c=val("rt-c");if(c)o.comment=c;
+  if(!navigator.onLine){toast("مفيش إنترنت — جرّب لما النت يرجع");return}
+  b.disabled=true;
+  try{await Promise.race([store.collection("ratings").add(o),new Promise((_,j)=>setTimeout(()=>j({code:"timeout"}),15000))]);CUST.rated=true;render(true)}catch(e){console.error(e);toast("مقدرتش أبعت التقييم، جرّب تاني");b.disabled=false}
  }
 };
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)});
-document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ch==="rg"){S.range=t.value;dirty=false;render()}else if(t.dataset.ch==="cf"){S.cf=t.value;dirty=false;render()}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!session&&(e.target.id==="pw"||e.target.id==="un"))doLogin()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.tagName==="A")e.preventDefault();const f=ACT[b.dataset.a];if(f)f(b.dataset,b)});
+document.addEventListener("change",e=>{
+ const t=e.target,c=t.dataset.ch;if(!c)return;
+ if(c==="mode"){const k=t.dataset.k,no=t.value==="no",a=document.getElementById("fr-"+k),b=document.getElementById("fn-wrap-"+k);if(a)a.style.display=no?"none":"";if(b)b.style.display=no?"":"none";return}
+ if(c==="file"){const l=document.getElementById("fl-"+t.dataset.k);if(l)l.textContent=t.files[0]?"✓ تم اختيار صورة":"اختار / صوّر";return}
+ if(c==="rg")S.range=t.value;else if(c==="cf")S.cf=t.value;else if(c==="from")S.from=t.value;else if(c==="to")S.to=t.value;
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ dirty=false;render(true);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!session&&!cust()&&(e.target.id==="pw"||e.target.id==="un"))doLogin()});
 boot();
+
 </script>
 </body>
 </html>
