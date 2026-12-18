@@ -1,4 +1,4 @@
-const V='barq-v4';
+const V='barq-v5';
 const SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 const SDK=['app','auth','firestore'].map(n=>'https://www.gstatic.com/firebasejs/10.14.1/firebase-'+n+'-compat.js');
 self.addEventListener('install',e=>{

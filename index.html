@@ -142,6 +142,32 @@ body{font-family:Tajawal,Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,s
 input,select{background:#051225cc;border-radius:14px}
 .toast{background:#0b2342ea;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #ff7a1a88;box-shadow:0 10px 40px #000a,0 0 24px #ff7a1a33}
 @media(prefers-reduced-motion:reduce){.fx i,.fx b,.fx:before,.primary:after,.ball{animation:none}}
+
+/* ===== v4.1 ===== */
+.nic{width:46px;height:32px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff12}
+.nav button:nth-child(1) .ico{color:#ffa94d}.nav button:nth-child(2) .ico{color:#4cb0ff}.nav button:nth-child(3) .ico{color:#20dfb0}.nav button:nth-child(4) .ico{color:#c98bff}.nav button:nth-child(5) .ico{color:#ff7aa8}
+.nav button.on .nic{width:54px;background:var(--fire);border-color:transparent;transform:translateY(-5px);box-shadow:0 10px 24px #ff632c88,inset 0 1px #fff7}
+.nav button.on .ico{color:#08152b;filter:none}
+.nl{font-size:11px;font-weight:700}.nav button.on .nl{color:#ffcf6b;font-weight:800}
+.next{display:flex;align-items:center;gap:12px;padding:12px;margin:4px 0 8px;border-radius:18px;background:linear-gradient(120deg,#ff2e6322,#ff7a1a22 55%,#ffd03a22);border:1px solid #ff7a1a66;box-shadow:0 0 26px #ff7a1a22}
+.next div{flex:1;line-height:1.5}.next small{display:block;color:#8fa6c6}.next strong{font-size:18px}
+.nb{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--fire);color:#08152b;box-shadow:0 6px 20px #ff632c77;animation:pulse2 2s infinite}
+.nb .ico{color:#08152b}
+@keyframes pulse2{50%{transform:scale(1.08)}}
+.next .s{flex:0 0 auto;width:auto;padding:9px 14px}
+.avatar{position:relative}
+.qn{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--fire);color:#08152b;font:800 11px/20px Tajawal,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 10px #ff7a1a88}
+.it.first .avatar{box-shadow:0 0 0 2px #ff7a1a,0 0 18px #ff7a1a88}
+.lbl{font-weight:800;margin:6px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;background:#0a1d36;border:1px solid #1f4268;color:#d8e8ff;font-weight:700}
+.chip b{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#20dfb022;color:#20dfb0;font-size:12px}
+.chip.busy b{background:#ffb22d22;color:#ffb22d}
+.chip small{color:#8fa6c6;font-weight:500}
+.chip.on{border-color:#ff7a1a;background:linear-gradient(135deg,#2a1a2e,#0f2547);box-shadow:0 0 18px #ff7a1a44}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:4px 0 12px;border-radius:16px;background:#051225;border:1px solid #17375a}
+.seg button{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:12px;background:transparent;color:#8fb0d6;font-weight:700;font-size:13px}
+.seg button.on{background:var(--fire);color:#08152b;box-shadow:0 6px 18px #ff5a2a55}
 </style>
 </head>
 <body>
@@ -160,20 +186,20 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "5919966421",
   appId: "1:5919966421:web:28f301a47be3b8847d4e5c"
 };
-const APP_VERSION="4.0",EMAIL_DOMAIN="@dlv.app";
+const APP_VERSION="4.1",EMAIL_DOMAIN="@dlv.app";
 let auth,store,session=null,unsubs=[],ownerExists=null,ready=false,busy=false,dirty=false;
 const S={tab:"orders",couriers:[],orders:[],users:[],requests:[],ratings:[],settles:[],dayR:[],allC:null,pct:10,range:"today",from:"",to:"",cf:"all",open:null,owner:null};
 const FORM={},CUST={sent:false,stars:0,rated:false};
 try{const t=sessionStorage.getItem("tab");if(t)S.tab=t}catch(e){}
 
 const ICON={
- orders:'<path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
- bike:'<circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h5.5l4 8M9 9 8 6H6M14.5 9l-2.3 8"/>',
- chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
- gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.5 4.5l2.1 2.1M17.4 17.4l2.1 2.1M2.5 12h3M18.5 12h3M4.5 19.5l2.1-2.1M17.4 6.6l2.1-2.1"/>',
+ orders:'<path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" fill="currentColor" fill-opacity=".2"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+ bike:'<circle cx="5.5" cy="17" r="3.2" fill="currentColor" fill-opacity=".2"/><circle cx="18.5" cy="17" r="3.2" fill="currentColor" fill-opacity=".2"/><path d="M5.5 17 9 9h5.5l4 8M9 9 8 6H6M14.5 9l-2.3 8"/>',
+ chart:'<rect x="3" y="11" width="4.5" height="9" rx="1.3" fill="currentColor" fill-opacity=".2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.3" fill="currentColor" fill-opacity=".2"/><rect x="16.5" y="8" width="4.5" height="12" rx="1.3" fill="currentColor" fill-opacity=".2"/>',
+ gear:'<circle cx="12" cy="12" r="3.3" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="12" r="7" stroke-opacity=".5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
  refresh:'<path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/>',
  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
- inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6L5.5 5Z"/>',
+ inbox:'<path d="M3 13l2.5-7.2A2 2 0 0 1 7.4 4.5h9.2a2 2 0 0 1 1.9 1.3L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Z" fill="currentColor" fill-opacity=".2"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/>',
  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11Z"/><circle cx="12" cy="13" r="4"/>',
  pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
@@ -320,6 +346,28 @@ function extraSettings(){
  else{const p=session.profile||{};h+='<div class="card"><h2>🪪 ملفي</h2><p class="muted small">ضيف بياناتك والمكتب بيشوفها.</p>'+[["ph","رقم موبايلي",1],["ad","عنواني",0],["pl","رقم الموتوسيكل",0],["em","رقم للطوارئ",1]].map(f=>'<div class="field"><label>'+f[1]+'</label><input id="pf-'+f[0]+'" value="'+esc(p[f[0]]||"")+'"'+(f[2]?' inputmode="tel"':'')+'></div>').join("")+'<button class="primary" data-a="saveProf" style="width:100%">حفظ بياناتي</button></div>'}
  return h}
 
+
+/* ===== v4.1: نظام الدور ===== */
+function ago(t){if(!t)return"";const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?"دلوقتي":m<60?m+" د":Math.floor(m/60)+" س"+(m%60?" "+(m%60)+" د":"")}
+function turnInfo(){const now=Date.now();return S.couriers.map(c=>{const a=activeOf(c.id);let t=0;
+ if(a.length)t=Math.min(...a.map(o=>o.ts||now));
+ else{const L=S.orders.filter(o=>o.cid===c.id&&st(o)!=="assigned").map(o=>o.submittedAt||o.ts||0);t=L.length?Math.max(...L):(c.createdAt||0)}
+ return{c,busy:a.length,a,t}}).sort((x,y)=>(!!x.busy-!!y.busy)||(x.t-y.t)).map((x,i,arr)=>{x.rank=x.busy?0:arr.filter((z,j)=>j<=i&&!z.busy).length;return x})}
+function turnCard(){const T=turnInfo(),nx=T.find(x=>!x.busy);
+ let h='<div class="card"><h2>🛵 الطيارين دلوقتي</h2>';
+ if(nx)h+='<div class="next"><span class="nb">'+ico("bolt",22)+'</span><div><small>الدور على</small><strong>'+esc(nx.c.name)+'</strong><small>فاضي'+(nx.t?' بقاله '+ago(nx.t):'')+'</small></div><button class="primary s" data-a="pickC" data-id="'+esc(nx.c.id)+'">اسند له</button></div>';
+ else h+='<div class="notice">كل الطيارين معاهم أوردرات — أول واحد هيفضى هيظهر هنا بالدور.</div>';
+ return h+T.map(x=>'<div class="it'+(x.rank===1?' first':'')+'"><div class="avatar">'+esc((x.c.name||"?").trim().charAt(0))+(x.busy?'':'<i class="qn">'+x.rank+'</i>')+'</div><div class="info"><strong>'+esc(x.c.name)+'</strong><small>'+(x.busy?x.a.map(o=>esc(o.address||o.customerName||"—")).join(" · ")+' · من '+ago(x.t):(x.t?'فاضي بقاله '+ago(x.t):'مستني أوردر'))+'</small></div><span class="pill '+(!x.busy?"ok":x.busy===1?"warn":"bad")+'">'+(x.busy?cntTxt(x.busy):(x.rank===1?"الدور عليه":"دوره #"+x.rank))+'</span></div>').join("")+'</div>'}
+function assignForm(){const T=turnInfo(),sel=(S.pick&&T.find(x=>x.c.id===S.pick))?S.pick:(T.find(x=>!x.busy)||T[0]).c.id,md=S.mode||"assigned";
+ return '<input type="hidden" id="oc" value="'+esc(sel)+'"><input type="hidden" id="os" value="'+md+'">'+
+ '<div class="lbl">اختار الطيار <span class="muted small">(مترتبين بالدور)</span></div><div class="chips">'+T.map(x=>'<button type="button" class="chip'+(x.c.id===sel?' on':'')+(x.busy?' busy':'')+'" data-a="pickC" data-id="'+esc(x.c.id)+'" data-q="1"><b>'+(x.busy?ico("bike",14):x.rank)+'</b>'+esc(x.c.name)+'<small>'+(x.busy?cntTxt(x.busy):'فاضي')+'</small></button>').join("")+'</div>'+
+ '<div class="seg"><button type="button" class="'+(md==="assigned"?"on":"")+'" data-a="mode" data-v="assigned">'+ico("bike",16)+' إسناد دلوقتي</button><button type="button" class="'+(md==="confirmed"?"on":"")+'" data-a="mode" data-v="confirmed">'+ico("orders",16)+' تسجيل تم توصيله</button></div>'+
+ '<div class="field"><label>العنوان</label><input id="oad" placeholder="راح فين؟"></div>'+
+ '<div class="row"><div class="field"><label>السعر <span class="muted small">(اختياري)</span></label><input id="oa" type="number" inputmode="decimal" placeholder="0"></div><div class="field"><label>نسبة المكتب %</label><input id="op" type="number" inputmode="decimal" value="'+S.pct+'"></div></div>'+
+ '<div class="field"><label>ملاحظة <span class="muted small">(اختياري)</span></label><input id="on" placeholder="تفاصيل"></div>'+
+ '<button class="primary" data-a="addOrder" style="width:100%">'+ico("bolt",18)+(md==="assigned"?" إسناد الأوردر":" تسجيل الأوردر")+'</button>'}
+setInterval(()=>{const t=document.activeElement&&document.activeElement.tagName;if(session&&isM()&&S.tab==="orders"&&!/INPUT|SELECT|TEXTAREA/.test(t||""))render()},60000);
+
 /* ===== بيانات ===== */
 function put(col,o){const id=o.id,d={...o};delete d.id;store.doc(col+"/"+id).set(d).catch(e=>toast(fbErr(e)))}
 function upd(col,id,d){store.doc(col+"/"+id).update(d).catch(e=>toast(fbErr(e)))}
@@ -402,10 +450,10 @@ function viewOrders(){
   (ex.length?'<div class="row" style="gap:6px;margin:6px 0">'+ex.map(x=>'<span style="flex:0 0 auto">'+x+'</span>').join("")+'</div>':'')+
   '<div class="row"><div class="field" style="margin:4px 0"><label>السعر</label><input id="pa-'+esc(o.id)+'" type="number" inputmode="decimal" value="'+(o.amount||"")+'"></div><div class="field" style="margin:4px 0"><label>نسبة المكتب %</label><input id="pp-'+esc(o.id)+'" type="number" inputmode="decimal" value="'+(o.pct!=null?o.pct:S.pct)+'"></div></div>'+
   '<div class="row"><button class="success" data-a="confirm" data-id="'+esc(o.id)+'">✔ تأكيد</button><button class="danger" data-a="reject" data-id="'+esc(o.id)+'">✕ رفض</button></div></div>'}).join("")+'</div>'}
- if(S.couriers.length)h+='<div class="card"><h2>🛵 الطيارين دلوقتي</h2>'+S.couriers.map(c=>{const a=activeOf(c.id),n=a.length;return '<div class="it"><div class="avatar">'+esc((c.name||"?").trim().charAt(0))+'</div><div class="info"><strong>'+esc(c.name)+'</strong><small>'+(n?a.map(o=>esc(o.address||o.customerName||"—")).join(" · "):"مستني أوردر")+'</small></div><span class="pill '+(n===0?"ok":n===1?"warn":"bad")+'">'+cntTxt(n)+'</span></div>'}).join("")+'</div>';
- h+='<div class="card"><h2>تسجيل / إسناد أوردر</h2>';
+ if(S.couriers.length)h+=turnCard();
+ h+='<div class="card" id="asgn"><h2>⚡ إسناد أوردر</h2>';
  if(!S.couriers.length)h+='<div class="empty">ضيف طيارين الأول من تبويب "الطيارين"</div>';
- else h+='<div class="field"><label>الطيار</label><select id="oc">'+S.couriers.map(c=>{const n=activeOf(c.id).length;return '<option value="'+esc(c.id)+'">'+esc(c.name)+' ('+cntTxt(n)+')</option>'}).join("")+'</select></div><div class="field"><label>الحالة</label><select id="os"><option value="confirmed">تم التوصيل — أوردر مؤكد</option><option value="assigned">إسناد للطيار دلوقتي (لسه في الطريق)</option></select></div><div class="row"><div class="field"><label>سعر الأوردر (اختياري لو إسناد)</label><input id="oa" type="number" inputmode="decimal" placeholder="0"></div><div class="field"><label>نسبة المكتب %</label><input id="op" type="number" inputmode="decimal" value="'+S.pct+'"></div></div><div class="field"><label>العنوان (اختياري)</label><input id="oad" placeholder="راح فين"></div><div class="field"><label>ملاحظة (اختياري)</label><input id="on" placeholder="تفاصيل"></div><button class="primary" data-a="addOrder" style="width:100%">تسجيل / إسناد الأوردر</button>';
+ else h+=assignForm();
  h+='</div>';
  const all=ranged(),l=all.filter(o=>st(o)!=="pending");
  return h+rangeBar()+statGrid(sum(confirmed(all)))+orderList(l,true);
@@ -540,12 +588,14 @@ const ACT={
  },
  copy:async d=>{try{await navigator.clipboard.writeText(d.v);toast("اتنسخ ✓")}catch(e){prompt("انسخ الرابط:",d.v)}},
  /* المدير */
+ pickC:d=>{S.pick=d.id;const o=document.getElementById("oc");if(o)o.value=d.id;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.id===d.id));const f=document.getElementById("asgn");if(!d.q&&f)f.scrollIntoView({behavior:"smooth",block:"start"})},
+ mode:d=>{S.mode=d.v;const o=document.getElementById("os");if(o)o.value=d.v;document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===d.v));const b=document.querySelector('[data-a="addOrder"]');if(b)b.innerHTML=ico("bolt",18)+(d.v==="assigned"?" إسناد الأوردر":" تسجيل الأوردر")},
  addOrder:async()=>{
   const mode=val("os")||"confirmed",cid=document.getElementById("oc").value,c=getC(cid),a=parseFloat(val("oa"));
   if(mode==="assigned"){
    if(!val("oad")){toast("اكتب العنوان اللي رايحله");return}
    put("orders",{id:uid(),cid,cname:c?c.name:"",status:"assigned",src:"manager",address:val("oad"),details:val("on"),...(a>0?{amount:a}:{}),date:today(),ts:Date.now()});
-   ["oa","on","oad"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});toast("اتسند لـ "+(c?c.name:"الطيار")+" ✓");return;
+   ["oa","on","oad"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});S.pick=null;toast("اتسند لـ "+(c?c.name:"الطيار")+" ✓");return;
   }
   let p=parseFloat(val("op"));
   if(!(a>0)){toast("اكتب سعر الأوردر");return}
