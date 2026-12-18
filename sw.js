@@ -1,4 +1,4 @@
-const V='barq-v2';
+const V='barq-v4';
 const SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 const SDK=['app','auth','firestore'].map(n=>'https://www.gstatic.com/firebasejs/10.14.1/firebase-'+n+'-compat.js');
 self.addEventListener('install',e=>{
@@ -24,3 +24,5 @@ self.addEventListener('fetch',e=>{
     return net.then(res=>res||caches.match(r.mode==='navigate'?'index.html':r,{ignoreSearch:true}).then(m=>m||new Response('',{status:504})));
   }));
 });
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}e.waitUntil(self.registration.showNotification(d.title||'برق دليفري',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',dir:'rtl',lang:'ar'}))});
