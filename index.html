@@ -168,6 +168,8 @@ input,select{background:#051225cc;border-radius:14px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:4px 0 12px;border-radius:16px;background:#051225;border:1px solid #17375a}
 .seg button{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:12px;background:transparent;color:#8fb0d6;font-weight:700;font-size:13px}
 .seg button.on{background:var(--fire);color:#08152b;box-shadow:0 6px 18px #ff5a2a55}
+.rm{display:flex;align-items:center;gap:10px;margin:8px 0 6px;color:#cfe0f5;font-size:13px;line-height:1.6}.rm input{width:22px;height:22px;padding:0;flex:0 0 auto;accent-color:#ff7a1a}
+.nav button:nth-child(6) .ico{color:#ffd03a}.nav button{min-width:0}.nl{font-size:10.5px}.nav button.on .nic{width:48px}
 </style>
 </head>
 <body>
@@ -186,9 +188,9 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "5919966421",
   appId: "1:5919966421:web:28f301a47be3b8847d4e5c"
 };
-const APP_VERSION="4.1",EMAIL_DOMAIN="@dlv.app";
+const APP_VERSION="4.2",EMAIL_DOMAIN="@dlv.app";
 let auth,store,session=null,unsubs=[],ownerExists=null,ready=false,busy=false,dirty=false;
-const S={tab:"orders",couriers:[],orders:[],users:[],requests:[],ratings:[],settles:[],dayR:[],allC:null,pct:10,range:"today",from:"",to:"",cf:"all",open:null,owner:null};
+const S={tab:"orders",couriers:[],orders:[],users:[],requests:[],ratings:[],settles:[],dayR:[],ledger:[],allC:null,pct:10,range:"today",from:"",to:"",cf:"all",open:null,owner:null};
 const FORM={},CUST={sent:false,stars:0,rated:false};
 try{const t=sessionStorage.getItem("tab");if(t)S.tab=t}catch(e){}
 
@@ -292,7 +294,7 @@ function subscribe(){
  const col=(name,key,fn)=>unsubs.push(store.collection(name).onSnapshot(s=>{S[key]=s.docs.map(d=>({id:d.id,...d.data()}));snapN(s,name,fn);rr()},cb));
  unsubs.push(store.doc("meta/owner").onSnapshot(s=>{S.owner=s.exists?s.data().uid:null;rr()},cb));
  if(isM()){
-  unsubs.push(store.collection("couriers").onSnapshot(s=>{S.allC=s.docs.map(d=>({id:d.id,...d.data()}));S.couriers=S.allC.filter(c=>!c.deleted);rr()},cb));col("dayRatings","dayR");
+  unsubs.push(store.collection("couriers").onSnapshot(s=>{S.allC=s.docs.map(d=>({id:d.id,...d.data()}));S.couriers=S.allC.filter(c=>!c.deleted);rr()},cb));col("dayRatings","dayR");col("ledger","ledger");
   col("orders","orders",(c,p)=>{const o=c.doc.data();if(c.type!=="removed"&&o.status==="pending"&&p!=="pending")notify("⏳ أوردر محتاج تأكيدك",(o.cname||"طيار")+(o.amount?" — "+money(o.amount):""))});col("users","users");col("requests","requests",c=>{const r=c.doc.data();if(c.type==="added"&&r.status==="new")notify("📥 طلب عميل جديد",r.address||"")});col("ratings","ratings");col("settlements","settles");
   unsubs.push(store.doc("settings/main").onSnapshot(s=>{if(s.exists&&s.data().pct!=null)S.pct=s.data().pct;rr()},cb));
  }else{
@@ -308,6 +310,7 @@ async function doLogin(){
  if(!val("un")||!pw){toast("اكتب اسم المستخدم وكلمة المرور");return}
  busy=true;
  try{
+  try{const rm=document.getElementById("rm");await auth.setPersistence(rm&&!rm.checked?firebase.auth.Auth.Persistence.SESSION:firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
   if(ownerExists!==false&&!val("un").includes("@")){try{const m=await store.doc("logins/"+val("un").toLowerCase()).get();if(m.exists&&m.data().email)email=m.data().email}catch(e){}}
   if(ownerExists===false){
    const name=val("nm");if(!name){toast("اكتب اسمك");busy=false;return}
@@ -362,11 +365,26 @@ function assignForm(){const T=turnInfo(),sel=(S.pick&&T.find(x=>x.c.id===S.pick)
  return '<input type="hidden" id="oc" value="'+esc(sel)+'"><input type="hidden" id="os" value="'+md+'">'+
  '<div class="lbl">اختار الطيار <span class="muted small">(مترتبين بالدور)</span></div><div class="chips">'+T.map(x=>'<button type="button" class="chip'+(x.c.id===sel?' on':'')+(x.busy?' busy':'')+'" data-a="pickC" data-id="'+esc(x.c.id)+'" data-q="1"><b>'+(x.busy?ico("bike",14):x.rank)+'</b>'+esc(x.c.name)+'<small>'+(x.busy?cntTxt(x.busy):'فاضي')+'</small></button>').join("")+'</div>'+
  '<div class="seg"><button type="button" class="'+(md==="assigned"?"on":"")+'" data-a="mode" data-v="assigned">'+ico("bike",16)+' إسناد دلوقتي</button><button type="button" class="'+(md==="confirmed"?"on":"")+'" data-a="mode" data-v="confirmed">'+ico("orders",16)+' تسجيل تم توصيله</button></div>'+
- '<div class="field"><label>العنوان</label><input id="oad" placeholder="راح فين؟"></div>'+
+ '<div class="field"><label>واخده منين؟ <span class="muted small">(المطعم / المكان)</span></label><input id="ofr" list="plc" placeholder="اسم المطعم أو المكان"><datalist id="plc">'+placesList().map(n=>'<option value="'+esc(n)+'">').join("")+'</datalist></div><div class="field"><label>العنوان (راح فين؟)</label><input id="oad" placeholder="العنوان"></div>'+
  '<div class="row"><div class="field"><label>السعر <span class="muted small">(اختياري)</span></label><input id="oa" type="number" inputmode="decimal" placeholder="0"></div><div class="field"><label>نسبة المكتب %</label><input id="op" type="number" inputmode="decimal" value="'+S.pct+'"></div></div>'+
  '<div class="field"><label>ملاحظة <span class="muted small">(اختياري)</span></label><input id="on" placeholder="تفاصيل"></div>'+
  '<button class="primary" data-a="addOrder" style="width:100%">'+ico("bolt",18)+(md==="assigned"?" إسناد الأوردر":" تسجيل الأوردر")+'</button>'}
 setInterval(()=>{const t=document.activeElement&&document.activeElement.tagName;if(session&&isM()&&S.tab==="orders"&&!/INPUT|SELECT|TEXTAREA/.test(t||""))render()},60000);
+
+
+/* ===== v4.2: دفتر الفلوس ===== */
+const LGT={in:"ليّا عنده",out:"عليّا ليه",rcv:"استلمت منه",pay:"سدّدت له"};
+function placesList(){const n=new Set();S.ledger.forEach(e=>e.kind==="rest"&&e.name&&n.add(e.name.trim()));S.orders.forEach(o=>o.from&&n.add(o.from.trim()));return[...n]}
+function lgGroups(){const g={};S.ledger.forEach(e=>{const k=e.kind==="courier"?"c:"+e.cid:"r:"+(e.name||"").trim(),x=g[k]||(g[k]={k,kind:e.kind,name:e.kind==="courier"?((getC(e.cid)||{}).name||e.name):e.name,bal:0,l:[]});x.bal+=e.amt;x.l.push(e)});return Object.values(g).sort((a,b)=>Math.abs(b.bal)-Math.abs(a.bal))}
+function viewLedger(){const G=lgGroups(),me=G.filter(x=>x.bal>0).reduce((a,x)=>a+x.bal,0),ow=-G.filter(x=>x.bal<0).reduce((a,x)=>a+x.bal,0);
+ let h='<div class="card"><h2>📒 دفتر الفلوس</h2><div class="grid" style="margin:0"><div class="stat" style="color:#20dfb0"><i class="si">'+ico("wallet",18)+'</i><strong>'+money(me)+'</strong><span>ليّا عند الناس</span></div><div class="stat" style="color:#ff6f91"><i class="si">'+ico("coin",18)+'</i><strong>'+money(ow)+'</strong><span>عليّا للناس</span></div></div><div class="notice" style="margin-top:10px">الصافي: <b>'+money(Math.abs(me-ow))+'</b> '+(me>=ow?"(ليّا)":"(عليّا)")+'</div></div>';
+ h+='<div class="card"><h2>➕ حركة جديدة</h2><input type="hidden" id="lk" value="rest"><div class="seg"><button type="button" class="on" data-a="lgKind" data-v="rest">🏪 مطعم / مكان</button><button type="button" data-a="lgKind" data-v="courier">🛵 طيار</button></div>'+
+ '<div class="field" id="lg-r"><label>اسم المطعم / المكان</label><input id="ln" list="plc" placeholder="اكتب الاسم أو اختار"><datalist id="plc">'+placesList().map(n=>'<option value="'+esc(n)+'">').join("")+'</datalist></div>'+
+ '<div class="field" id="lg-c" style="display:none"><label>الطيار</label><select id="lc">'+S.couriers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join("")+'</select></div>'+
+ '<div class="field"><label>نوع الحركة</label><select id="lt"><option value="in">ليّا عنده (هو مديون لي)</option><option value="out">عليّا ليه (أنا مديون له)</option><option value="rcv">استلمت منه فلوس</option><option value="pay">سدّدت له فلوس</option></select></div>'+
+ '<div class="row"><div class="field"><label>المبلغ</label><input id="la" type="number" inputmode="decimal" placeholder="0"></div><div class="field"><label>ملاحظة</label><input id="lo" placeholder="اختياري"></div></div><button class="primary" data-a="lgAdd" style="width:100%">'+ico("bolt",18)+' حفظ الحركة</button></div>';
+ h+='<div class="card"><h2>الحسابات</h2>'+(G.length?G.map(x=>{const op=S.lgOpen===x.k;return '<div class="it" style="align-items:flex-start;flex-wrap:wrap"><div class="avatar">'+esc((x.name||"?").trim().charAt(0))+'</div><div class="info" data-a="lgOpen" data-k="'+esc(x.k)+'"><strong>'+esc(x.name)+' <span class="pill">'+(x.kind==="courier"?"طيار":"مطعم")+'</span></strong><small>'+x.l.length+' حركة · اضغط للتفاصيل</small></div><span class="pill '+(x.bal>0?"ok":x.bal<0?"bad":"")+'">'+(x.bal>0?"ليّا "+money(x.bal):x.bal<0?"عليّا "+money(-x.bal):"متصفّي")+'</span>'+(op?'<div style="width:100%;margin-top:8px">'+x.l.slice().sort((a,b)=>b.ts-a.ts).slice(0,15).map(e=>'<div class="reportrow"><span>'+esc(e.date||"")+' · '+LGT[e.t]+(e.note?' · '+esc(e.note):'')+'</span><strong>'+money(Math.abs(e.amt))+' <button class="danger tg" data-a="lgDel" data-id="'+esc(e.id)+'">حذف</button></strong></div>').join("")+'</div>':'')+'</div>'}).join(""):'<div class="empty">لسه مفيش حركات</div>')+'</div>';
+ return h}
 
 /* ===== بيانات ===== */
 function put(col,o){const id=o.id,d={...o};delete d.id;store.doc(col+"/"+id).set(d).catch(e=>toast(fbErr(e)))}
@@ -415,7 +433,7 @@ function pill(o){const s=st(o),m={assigned:["مُسند للطيار","pill"],pe
 function locLink(o){return o.loc&&o.loc.lat?'<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(o.loc.lat+","+o.loc.lng)+'">'+ico("pin",14)+' الموقع</a>':''}
 function starsBtns(o,can){let h='<span class="rate">';for(let n=1;n<=5;n++)h+=can?'<button class="st '+(n<=(o.crate||0)?"on":"")+'" data-a="rate" data-id="'+esc(o.id)+'" data-n="'+n+'">★</button>':'<span class="st'+(n<=(o.crate||0)?" on":"")+'">★</span>';return h+'</span>'}
 function orderRow(o,canMgr){
- const bits=[esc(o.date||"")];if(o.address)bits.push(esc(o.address));
+ const bits=[esc(o.date||"")];if(o.from)bits.push("🏪 من: "+esc(o.from));if(o.address)bits.push("📍 إلى: "+esc(o.address));
  if(st(o)==="confirmed")bits.push("نسبة "+o.pct+"% = "+money(o.fee||0));
  if(o.note)bits.push(esc(o.note));
  const ex=[];if(o.phone)ex.push('<a class="lnk" href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>');
@@ -429,7 +447,7 @@ function orderList(l,canMgr,title){return '<div class="card"><h2>'+(title||"ال
 
 /* ---- فورم الطيار (أوردر جديد أو الرد على أوردر مُسند) ---- */
 function courierForm(k,isNew){
- return (isNew?'<div class="field"><label>العنوان / راح فين *</label><input id="fa-'+k+'" placeholder="المكان اللي وصّلت له"></div>':'')+
+ return (isNew?'<div class="field"><label>واخده منين؟ (المطعم / المكان)</label><input id="fo-'+k+'" placeholder="اسم المطعم أو المكان"></div><div class="field"><label>العنوان / راح فين *</label><input id="fa-'+k+'" placeholder="المكان اللي وصّلت له"></div>':'')+
  '<div class="field"><label>سعر الأوردر *</label><input id="fp-'+k+'" type="number" inputmode="decimal" placeholder="0"></div>'+
  '<div class="field"><label>الرسيت</label><select id="fm-'+k+'" data-ch="mode" data-k="'+k+'"><option value="yes">فيه رسيت — هصوّره</option><option value="no">مفيش رسيت — هكتب السبب</option></select></div>'+
  '<div class="field" id="fr-'+k+'"><label>صوّر الرسيت</label><label class="filebtn">'+ico("camera",18)+' <span id="fl-'+k+'">اختار / صوّر</span><input id="fi-'+k+'" type="file" accept="image/*" capture="environment" data-ch="file" data-k="'+k+'"></label></div>'+
@@ -511,7 +529,7 @@ function viewHome(){
  const mine=S.orders.filter(o=>st(o)==="pending"||st(o)==="rejected").sort((a,b)=>(b.ts||0)-(a.ts||0));
  let h='<div class="card"><div class="row" style="justify-content:space-between"><strong>تقييمي</strong><span>'+rateTxt(courierRate(session.courierId))+'</span></div></div>';
  h+=dayRateCard();
- if(asg.length)h+='<div class="card pend"><h2>📦 أوردرات مُسندة ليك ('+asg.length+')</h2>'+asg.map(o=>'<div class="pitem"><strong>'+esc(o.customerName||"عميل")+'</strong><div class="small" style="margin:4px 0">📍 '+esc(o.address||"")+'</div><div class="small"><b>الطلب:</b> '+esc(o.details||"")+'</div>'+(o.phone&&pm("seePhone")?'<div style="margin:6px 0"><a class="lnk" href="tel:'+esc(o.phone)+'">📞 '+esc(o.phone)+'</a></div>':'')+(pm("canDeliver")?'<div style="margin-top:8px">'+courierForm(esc(o.id),false)+'</div>':'<div class="notice" style="margin-top:8px">مفيش صلاحية تأكيد التسليم — كلّم المكتب</div>')+'</div>').join("")+'</div>';
+ if(asg.length)h+='<div class="card pend"><h2>📦 أوردرات مُسندة ليك ('+asg.length+')</h2>'+asg.map(o=>'<div class="pitem"><strong>'+esc(o.customerName||"عميل")+'</strong>'+(o.from?'<div class="small" style="margin:4px 0">🏪 خد من: <b>'+esc(o.from)+'</b></div>':'')+'<div class="small" style="margin:4px 0">📍 '+esc(o.address||"")+'</div><div class="small"><b>الطلب:</b> '+esc(o.details||"")+'</div>'+(o.phone&&pm("seePhone")?'<div style="margin:6px 0"><a class="lnk" href="tel:'+esc(o.phone)+'">📞 '+esc(o.phone)+'</a></div>':'')+(pm("canDeliver")?'<div style="margin-top:8px">'+courierForm(esc(o.id),false)+'</div>':'<div class="notice" style="margin-top:8px">مفيش صلاحية تأكيد التسليم — كلّم المكتب</div>')+'</div>').join("")+'</div>';
  if(pm("canNew"))h+='<div class="card"><h2>تسجيل أوردر جديد</h2>'+courierForm("new",true)+'</div>';
  if(mine.length)h+=orderList(mine,false,"أوردراتي (انتظار / مرفوضة)");
  if(pm("seeMoney"))h+=rangeBar()+statGrid(sum(confirmed(all)));
@@ -556,7 +574,7 @@ function loginView(){
  return '<div class="login"><div class="loginlogo"><i class="bolts"></i><h1>برق <span>دليفري</span></h1><p>BARQ DELIVERY · ORDERS · COURIERS</p></div><div class="card"><h2>'+(setup?'أول مرة <span style="color:#ff9b28">/</span> حساب المدير':'أهلاً بيك <span style="color:#ff9b28">/</span> تسجيل الدخول')+'</h2>'+
  (setup?'<div class="field"><label>الاسم</label><input id="nm" placeholder="اسمك"></div>':'')+
  '<div class="field"><label>اسم المستخدم</label><input id="un" placeholder="username" autocapitalize="none" autocomplete="username" dir="ltr"></div><div class="field"><label>كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" dir="ltr"></div>'+
- '<button class="primary" data-a="login">'+(setup?"إنشاء حساب المدير":"دخول")+'</button><div class="foot">نسخة '+APP_VERSION+'</div></div></div>';
+ '<label class="rm"><input type="checkbox" id="rm" checked><span>افتكرني على الجهاز ده (مش هيطلب كلمة المرور تاني لحد ما تعمل خروج)</span></label><p class="muted small" style="margin:0 0 10px">على الموبايل المشترك بين أكتر من موظف: شيل علامة «افتكرني» واعمل خروج بعد ما تخلّص.</p><button class="primary" data-a="login">'+(setup?"إنشاء حساب المدير":"دخول")+'</button><div class="foot">نسخة '+APP_VERSION+'</div></div></div>';
 }
 function splash(){return '<div class="splash"><div class="ball"></div><h1>برق <span>دليفري</span></h1><p>جاري التحميل…</p></div>'}
 function render(force){
@@ -566,9 +584,9 @@ function render(force){
  if(cust()){root.innerHTML=custView();return}
  if(!session){if(authPending){root.innerHTML=splash();return}checkOwner();root.innerHTML=loginView();return}
  const m=isM(),np=S.orders.filter(o=>st(o)==="pending").length,nr=S.requests.filter(r=>r.status==="new").length;
- const items=m?[["orders","orders","الأوردرات",np],["requests","inbox","الطلبات",nr],["couriers","bike","الطيارين",0],["report","chart","الحسابات",0],["settings","gear","الإعدادات",0]]:[["home","orders","أوردراتي",0],["settings","gear","الإعدادات",0]];
+ const items=m?[["orders","orders","الأوردرات",np],["requests","inbox","الطلبات",nr],["couriers","bike","الطيارين",0],["report","chart","الحسابات",0],["ledger","wallet","الدفتر",0],["settings","gear","الإعدادات",0]]:[["home","orders","أوردراتي",0],["settings","gear","الإعدادات",0]];
  if(!items.some(i=>i[0]===S.tab))S.tab=items[0][0];
- const page=S.tab==="orders"?viewOrders():S.tab==="requests"?viewRequests():S.tab==="couriers"?viewCouriers():S.tab==="report"?viewReport():S.tab==="settings"?viewSettings():viewHome();
+ const page=S.tab==="orders"?viewOrders():S.tab==="requests"?viewRequests():S.tab==="couriers"?viewCouriers():S.tab==="report"?viewReport():S.tab==="ledger"?viewLedger():S.tab==="settings"?viewSettings():viewHome();
  const sy=window.scrollY;
  root.innerHTML='<header class="appbar"><i class="bolts"></i><div class="brand"><div class="ball" role="img" aria-label="برق دليفري"></div><div><h1>برق دليفري</h1><p>إدارة الطيارين والأوردرات والعهدة</p></div></div><div class="topline"><span>'+esc(session.name)+' · '+(m?(isOwner()?"المالك":"مدير"):"طيار")+'</span><span class="topbtns"><button class="secondary iconbtn" title="تحديث" data-a="refreshApp">'+ico("refresh",17)+'</button><button class="secondary iconbtn" title="خروج" data-a="logout">'+ico("logout",17)+'</button></span></div></header>'+(navigator.onLine?'':'<div class="offbar">أوفلاين — التطبيق شغال والتسجيلات هتتبعت أول ما النت يرجع</div>')+'<main class="wrap">'+page+'</main><nav class="nav">'+items.map(i=>'<button class="'+(S.tab===i[0]?"on":"")+'" data-a="go" data-t="'+i[0]+'"><span class="nic">'+ico(i[1],21)+(i[3]?'<b class="bdg">'+i[3]+'</b>':'')+'</span><span class="nl">'+i[2]+'</span></button>').join("")+'</nav>';
  if(!force)window.scrollTo(0,sy);
@@ -590,19 +608,26 @@ const ACT={
  /* المدير */
  pickC:d=>{S.pick=d.id;const o=document.getElementById("oc");if(o)o.value=d.id;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.id===d.id));const f=document.getElementById("asgn");if(!d.q&&f)f.scrollIntoView({behavior:"smooth",block:"start"})},
  mode:d=>{S.mode=d.v;const o=document.getElementById("os");if(o)o.value=d.v;document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===d.v));const b=document.querySelector('[data-a="addOrder"]');if(b)b.innerHTML=ico("bolt",18)+(d.v==="assigned"?" إسناد الأوردر":" تسجيل الأوردر")},
+ lgKind:d=>{document.getElementById("lk").value=d.v;document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===d.v));document.getElementById("lg-r").style.display=d.v==="rest"?"":"none";document.getElementById("lg-c").style.display=d.v==="courier"?"":"none"},
+ lgAdd:()=>{const k=val("lk"),a=parseFloat(val("la")),t=val("lt");if(!(a>0)){toast("اكتب المبلغ");return}
+  let name="",cid="";if(k==="courier"){cid=val("lc");const c=getC(cid);if(!c){toast("اختار الطيار");return}name=c.name}else{name=val("ln").trim();if(!name){toast("اكتب اسم المطعم");return}}
+  put("ledger",{id:uid(),kind:k,name,...(cid?{cid}:{}),t,amt:(t==="in"||t==="pay"?1:-1)*a,note:val("lo"),date:today(),ts:Date.now()});
+  ["la","lo","ln"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});toast("اتسجّلت ✓")},
+ lgOpen:d=>{S.lgOpen=S.lgOpen===d.k?null:d.k;render(true)},
+ lgDel:d=>{if(confirm("تحذف الحركة دي؟"))del("ledger",d.id)},
  addOrder:async()=>{
   const mode=val("os")||"confirmed",cid=document.getElementById("oc").value,c=getC(cid),a=parseFloat(val("oa"));
   if(mode==="assigned"){
    if(!val("oad")){toast("اكتب العنوان اللي رايحله");return}
-   put("orders",{id:uid(),cid,cname:c?c.name:"",status:"assigned",src:"manager",address:val("oad"),details:val("on"),...(a>0?{amount:a}:{}),date:today(),ts:Date.now()});
-   ["oa","on","oad"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});S.pick=null;toast("اتسند لـ "+(c?c.name:"الطيار")+" ✓");return;
+   put("orders",{id:uid(),cid,cname:c?c.name:"",status:"assigned",src:"manager",address:val("oad"),...(val("ofr")?{from:val("ofr")}:{}),details:val("on"),...(a>0?{amount:a}:{}),date:today(),ts:Date.now()});
+   ["oa","on","oad","ofr"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});S.pick=null;toast("اتسند لـ "+(c?c.name:"الطيار")+" ✓");return;
   }
   let p=parseFloat(val("op"));
   if(!(a>0)){toast("اكتب سعر الأوردر");return}
   if(isNaN(p)||p<0||p>100)p=S.pct;
-  put("orders",{id:uid(),cid,cname:c?c.name:"",amount:a,pct:p,fee:Math.round(a*p)/100,note:val("on"),address:val("oad"),status:"confirmed",src:"manager",date:today(),ts:Date.now()});
+  put("orders",{id:uid(),cid,cname:c?c.name:"",amount:a,pct:p,fee:Math.round(a*p)/100,note:val("on"),address:val("oad"),...(val("ofr")?{from:val("ofr")}:{}),status:"confirmed",src:"manager",date:today(),ts:Date.now()});
   if(p!==S.pct)setPct(p);
-  ["oa","on","oad"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});toast("اتسجل الأوردر ✓");
+  ["oa","on","oad","ofr"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});toast("اتسجل الأوردر ✓");
  },
  delOrder:d=>{if(confirm("تحذف الأوردر؟")){del("orders",d.id);del("receipts",d.id)}},
  confirm:async d=>{
@@ -700,7 +725,7 @@ const ACT={
   const loc=(FORM[k]&&FORM[k].loc)||null,note=val("fn-"+k),now=Date.now(),bt=store.batch();
   const common={amount,note,noReceipt:reason,hasReceipt:!!img,submittedAt:now};if(loc)common.loc=loc;
   let oid=k;
-  if(isNew){oid=uid();bt.set(store.doc("orders/"+oid),{...common,cid:session.courierId,cname:session.name,address:addr,status:"pending",src:"courier",date:today(),ts:now})}
+  if(isNew){oid=uid();bt.set(store.doc("orders/"+oid),{...common,cid:session.courierId,cname:session.name,address:addr,from:val("fo-"+k),status:"pending",src:"courier",date:today(),ts:now})}
   else bt.update(store.doc("orders/"+oid),{...common,status:"pending"});
   if(img)bt.set(store.doc("receipts/"+oid),{cid:session.courierId,img,ts:now});
   bt.commit().catch(e=>{console.error(e);toast(fbErr(e))});
